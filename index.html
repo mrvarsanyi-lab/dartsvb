@@ -1003,17 +1003,21 @@ let currentUser = null;
             };
         }
         const escapeHtml = (...args) => window.escapeHtml(...args);
+        window.unsubscribers = window.unsubscribers || [];
+
         function cleanupListeners() {
             const list = Array.isArray(window.unsubscribers)
                 ? window.unsubscribers
-                : (Array.isArray(unsubscribers) ? unsubscribers : []);
+                : (typeof unsubscribers !== "undefined" && Array.isArray(unsubscribers) ? unsubscribers : []);
             list.forEach(unsub => {
-                if (typeof unsub === 'function') {
+                if (typeof unsub === "function") {
                     try { unsub(); } catch (e) {}
                 }
             });
-            if (Array.isArray(window.unsubscribers)) window.unsubscribers = [];
-            if (Array.isArray(unsubscribers)) unsubscribers.length = 0;
+            window.unsubscribers = [];
+            if (typeof unsubscribers !== "undefined" && Array.isArray(unsubscribers)) {
+                unsubscribers.length = 0;
+            }
         }
 
         function startRealtimeSync() {

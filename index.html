@@ -769,7 +769,7 @@
 
 let currentUser = null;
         let currentUserProfile = null;
-
+        let unsubscribers = [];
         const getPublicCol = (colName) =>
             collection(db, "artifacts", appId, "public", "data", colName);
 

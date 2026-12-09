@@ -23,11 +23,7 @@
       --danger: #ef4444;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -37,9 +33,8 @@
       line-height: 1.45;
     }
 
-    /* Topbar */
     .topbar {
-      background: rgba(11, 20, 27, 0.92);
+      background: rgba(11, 20, 27, 0.94);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       position: sticky;
@@ -58,627 +53,300 @@
       flex-wrap: wrap;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; }
 
     .brand-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
+      width: 38px; height: 38px; border-radius: 10px;
       background: var(--accent-soft);
       border: 1px solid rgba(16, 185, 129, 0.35);
-      display: grid;
-      place-items: center;
-      color: var(--accent);
-      font-weight: 800;
-      font-size: 16px;
+      display: grid; place-items: center;
+      color: var(--accent); font-weight: 800; font-size: 16px;
     }
 
-    .brand-title-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .brand-title {
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-    }
+    .brand-title-row { display: flex; align-items: center; gap: 8px; }
+    .brand-title { font-size: 17px; font-weight: 700; letter-spacing: 0.3px; }
 
     .badge-pill {
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
+      font-size: 10px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.6px; padding: 2px 7px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
       border: 1px solid rgba(16, 185, 129, 0.35);
     }
 
-    .brand-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
+    .brand-sub { font-size: 12px; color: var(--text-muted); }
 
     .user-box {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 10px;
+      display: flex; align-items: center; gap: 10px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 10px;
     }
 
     .avatar {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      background: #14532d;
-      color: #6ee7b7;
-      font-weight: 700;
-      font-size: 13px;
-      display: grid;
-      place-items: center;
+      width: 32px; height: 32px; border-radius: 8px;
+      background: #14532d; color: #6ee7b7;
+      font-weight: 700; font-size: 13px;
+      display: grid; place-items: center;
     }
 
-    .user-meta {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .user-name {
-      font-size: 13px;
-      font-weight: 600;
-    }
+    .user-meta { display: flex; flex-direction: column; }
+    .user-name { font-size: 13px; font-weight: 600; }
 
     .user-edit {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      font-size: 11px;
-      text-align: left;
-      cursor: pointer;
-      padding: 0;
+      background: none; border: none; color: var(--text-muted);
+      font-size: 11px; text-align: left; cursor: pointer; padding: 0;
     }
 
-    .user-edit:hover {
-      color: var(--accent);
-    }
+    .user-edit:hover { color: var(--accent); }
 
     .logout-btn {
-      background: var(--bg-card-alt);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      margin-left: 4px;
+      background: var(--bg-card-alt); border: 1px solid var(--border);
+      color: var(--text-muted); width: 32px; height: 32px; border-radius: 8px;
+      display: grid; place-items: center; cursor: pointer; margin-left: 4px;
       transition: 0.15s ease;
     }
 
     .logout-btn:hover {
-      border-color: var(--danger);
-      color: #fca5a5;
+      border-color: var(--danger); color: #fca5a5;
       background: rgba(239, 68, 68, 0.12);
     }
 
-    /* Main Container */
-    .container {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 24px 20px 56px;
-    }
+    .container { max-width: 1240px; margin: 0 auto; padding: 24px 20px 56px; }
 
     .top-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 16px;
-      margin-bottom: 24px;
+      display: grid; grid-template-columns: 1.15fr 1fr;
+      gap: 16px; margin-bottom: 24px;
     }
 
-    @media (max-width: 920px) {
-      .top-grid {
-        grid-template-columns: 1fr;
-      }
-    }
+    @media (max-width: 920px) { .top-grid { grid-template-columns: 1fr; } }
 
     .panel-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px 20px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
     }
 
     .panel-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
     }
 
     .panel-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 14px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      display: flex; align-items: center; gap: 8px;
+      font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
     }
 
-    .panel-title .icon-gold {
-      color: var(--amber);
-    }
+    .icon-gold { color: var(--amber); }
+    .panel-desc { font-size: 12.5px; color: var(--text-muted); margin-top: 6px; }
 
-    .panel-desc {
-      font-size: 12.5px;
-      color: var(--text-muted);
-    }
-
-    .winner-form {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .winner-form { display: flex; gap: 10px; flex-wrap: wrap; }
 
     .winner-select {
-      flex: 1;
-      min-width: 210px;
-      height: 38px;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      color: var(--text);
-      padding: 0 12px;
-      font-size: 13px;
-      font-weight: 600;
+      flex: 1; min-width: 210px; height: 38px;
+      background: var(--bg-input); border: 1px solid var(--border);
+      border-radius: 8px; color: var(--text); padding: 0 12px;
+      font-size: 13px; font-weight: 600;
     }
 
-    .winner-select:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
+    .winner-select:focus { outline: none; border-color: var(--accent); }
 
     .winner-saved-box {
-      background: var(--bg-card-alt);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      border-radius: 9px;
-      padding: 10px 12px;
-      font-size: 12.5px;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      background: var(--bg-card-alt); border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 9px; padding: 10px 12px; font-size: 12.5px;
+      color: var(--text-muted); display: flex; align-items: center;
+      justify-content: space-between; gap: 8px;
     }
 
-    .winner-saved-box strong {
-      color: #fde68a;
-    }
+    .winner-saved-box strong { color: #fde68a; }
 
-    /* Standings Table */
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
 
     th {
-      text-align: left;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--text-dim);
-      padding: 8px 10px;
-      border-bottom: 1px solid var(--border);
+      text-align: left; font-size: 11px; text-transform: uppercase;
+      letter-spacing: 0.5px; color: var(--text-dim);
+      padding: 8px 10px; border-bottom: 1px solid var(--border);
     }
 
     td {
-      padding: 9px 10px;
-      border-bottom: 1px solid rgba(30, 52, 66, 0.55);
+      padding: 9px 10px; border-bottom: 1px solid rgba(30, 52, 66, 0.55);
       color: var(--text);
     }
 
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    tr.active-row {
-      background: rgba(16, 185, 129, 0.08);
-    }
+    tr:last-child td { border-bottom: none; }
+    tr.active-row { background: rgba(16, 185, 129, 0.08); }
 
     .rank-badge {
-      display: inline-grid;
-      place-items: center;
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      background: var(--bg-card-alt);
-      color: var(--text-muted);
+      display: inline-grid; place-items: center;
+      width: 22px; height: 22px; border-radius: 6px;
+      font-size: 11px; font-weight: 700;
+      background: var(--bg-card-alt); color: var(--text-muted);
     }
 
     .rank-1 {
-      background: var(--amber-soft);
-      color: var(--amber);
+      background: var(--amber-soft); color: var(--amber);
       border: 1px solid rgba(245, 158, 11, 0.4);
     }
 
-    .pts-cell {
-      font-weight: 800;
-      color: var(--accent);
-      text-align: right;
-    }
+    .pts-cell { font-weight: 800; color: var(--accent); text-align: right; }
 
-    /* Section Header & Filters */
     .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; margin-bottom: 18px; flex-wrap: wrap;
     }
 
     .section-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
+      display: flex; align-items: center; gap: 10px;
+      font-size: 15px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase;
     }
 
-    .controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
     .filter-btn, .ghost-btn {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.15s ease;
+      background: var(--bg-card); border: 1px solid var(--border);
+      color: var(--text-muted); padding: 7px 12px; border-radius: 8px;
+      font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.15s ease;
     }
 
-    .filter-btn:hover, .ghost-btn:hover {
-      border-color: var(--border-hover);
-      color: var(--text);
-    }
+    .filter-btn:hover, .ghost-btn:hover { border-color: var(--border-hover); color: var(--text); }
 
     .filter-btn.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
+      background: var(--accent-soft); border-color: var(--accent); color: var(--accent);
     }
 
-    /* Matches Grid */
     .matches-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;
     }
 
-    @media (max-width: 860px) {
-      .matches-grid {
-        grid-template-columns: 1fr;
-      }
-    }
+    @media (max-width: 860px) { .matches-grid { grid-template-columns: 1fr; } }
 
     .match-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px 18px;
+      display: flex; flex-direction: column; gap: 14px;
       transition: border-color 0.15s ease;
     }
 
-    .match-card:hover {
-      border-color: var(--border-hover);
-    }
+    .match-card:hover { border-color: var(--border-hover); }
 
     .match-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.5px; text-transform: uppercase;
     }
 
-    .round-info {
-      color: var(--accent);
-    }
-
-    .round-info span {
-      color: var(--text-dim);
-      font-weight: 500;
-    }
+    .round-info { color: var(--accent); }
+    .round-info span { color: var(--text-dim); font-weight: 500; }
 
     .status-pill {
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      text-transform: none;
-      letter-spacing: 0;
-      font-weight: 600;
+      padding: 3px 9px; border-radius: 999px; font-size: 11px;
+      text-transform: none; letter-spacing: 0; font-weight: 600;
     }
 
     .status-waiting {
-      background: var(--amber-soft);
-      color: var(--amber);
+      background: var(--amber-soft); color: var(--amber);
       border: 1px solid rgba(245, 158, 11, 0.3);
     }
 
     .status-saved {
-      background: var(--accent-soft);
-      color: var(--accent);
+      background: var(--accent-soft); color: var(--accent);
       border: 1px solid rgba(16, 185, 129, 0.3);
     }
 
     .match-body {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 12px;
-      padding: 4px 0;
+      display: grid; grid-template-columns: 1fr auto 1fr;
+      align-items: center; gap: 12px; padding: 4px 0;
     }
 
-    .player {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
+    .player { display: flex; flex-direction: column; gap: 2px; }
+    .player.right { text-align: right; align-items: flex-end; }
+    .player-name { font-size: 16px; font-weight: 700; color: var(--text); }
+    .player-country { font-size: 11px; color: var(--text-muted); }
 
-    .player.right {
-      text-align: right;
-      align-items: flex-end;
-    }
-
-    .player-name {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .player-country {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .vs-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-    }
+    .vs-box { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 
     .vs-badge {
-      background: var(--bg-card-alt);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 6px;
+      background: var(--bg-card-alt); border: 1px solid var(--border);
+      color: var(--text-muted); font-size: 11px; font-weight: 700;
+      padding: 4px 10px; border-radius: 6px;
     }
 
-    .kickoff {
-      font-size: 11px;
-      color: var(--text-dim);
-      white-space: nowrap;
-    }
+    .kickoff { font-size: 11px; color: var(--text-dim); white-space: nowrap; }
 
     .match-footer {
-      border-top: 1px solid rgba(30, 52, 66, 0.7);
-      padding-top: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
+      border-top: 1px solid rgba(30, 52, 66, 0.7); padding-top: 12px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
     }
 
-    .tip-summary {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .tip-summary strong {
-      color: var(--text);
-    }
-
-    .tip-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .tip-summary { font-size: 12px; color: var(--text-muted); }
+    .tip-summary strong { color: var(--text); }
+    .tip-controls { display: flex; align-items: center; gap: 6px; }
 
     .score-input {
-      width: 44px;
-      height: 32px;
-      text-align: center;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 700;
+      width: 44px; height: 32px; text-align: center;
+      background: var(--bg-input); border: 1px solid var(--border);
+      border-radius: 7px; color: var(--text); font-size: 14px; font-weight: 700;
     }
 
-    .score-input:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .colon {
-      font-weight: 700;
-      color: var(--text-muted);
-    }
+    .score-input:focus { outline: none; border-color: var(--accent); }
+    .colon { font-weight: 700; color: var(--text-muted); }
 
     .save-btn {
-      background: var(--accent);
-      color: #04130d;
-      border: none;
-      border-radius: 7px;
-      height: 32px;
-      padding: 0 14px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.15s ease;
+      background: var(--accent); color: #04130d; border: none;
+      border-radius: 7px; height: 32px; padding: 0 14px;
+      font-size: 12px; font-weight: 700; cursor: pointer; transition: background 0.15s ease;
     }
 
-    .save-btn.tall {
-      height: 38px;
-      padding: 0 16px;
-    }
+    .save-btn.tall { height: 38px; padding: 0 16px; }
+    .save-btn:hover { background: var(--accent-hover); color: #ffffff; }
 
-    .save-btn:hover {
-      background: var(--accent-hover);
-      color: #ffffff;
-    }
-
-    /* Login / Switch User Modal */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(3, 8, 12, 0.82);
-      backdrop-filter: blur(6px);
-      display: none;
-      place-items: center;
-      padding: 20px;
-      z-index: 40;
+      position: fixed; inset: 0; background: rgba(3, 8, 12, 0.82);
+      backdrop-filter: blur(6px); display: none; place-items: center;
+      padding: 20px; z-index: 40;
     }
 
-    .modal-backdrop.open {
-      display: grid;
-    }
+    .modal-backdrop.open { display: grid; }
 
     .modal-card {
-      width: 100%;
-      max-width: 420px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+      width: 100%; max-width: 420px; background: var(--bg-card);
+      border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+      display: flex; flex-direction: column; gap: 16px;
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
     }
 
-    .modal-title {
-      font-size: 17px;
-      font-weight: 700;
-    }
-
-    .modal-sub {
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .user-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .modal-title { font-size: 17px; font-weight: 700; }
+    .modal-sub { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+    .user-list { display: flex; flex-direction: column; gap: 8px; }
 
     .user-switch-btn {
-      background: var(--bg-card-alt);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 12px;
-      border-radius: 9px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
+      background: var(--bg-card-alt); border: 1px solid var(--border);
+      color: var(--text); padding: 10px 12px; border-radius: 9px;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 13px; font-weight: 600; cursor: pointer;
     }
 
-    .user-switch-btn:hover {
-      border-color: var(--accent);
-    }
-
-    .new-user-row {
-      display: flex;
-      gap: 8px;
-    }
+    .user-switch-btn:hover { border-color: var(--accent); }
+    .new-user-row { display: flex; gap: 8px; }
 
     .text-input {
-      flex: 1;
-      height: 38px;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      color: var(--text);
-      padding: 0 12px;
-      font-size: 13px;
+      flex: 1; height: 38px; background: var(--bg-input);
+      border: 1px solid var(--border); border-radius: 8px;
+      color: var(--text); padding: 0 12px; font-size: 13px;
     }
 
-    .text-input:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
+    .text-input:focus { outline: none; border-color: var(--accent); }
 
     .toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: #0f2922;
-      border: 1px solid var(--accent);
-      color: #d1fae5;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
+      position: fixed; bottom: 20px; right: 20px;
+      background: #0f2922; border: 1px solid var(--accent); color: #d1fae5;
+      padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 600;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: 0.2s ease;
-      z-index: 50;
+      opacity: 0; transform: translateY(10px); pointer-events: none;
+      transition: 0.2s ease; z-index: 50;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateY(0); }
   </style>
 </head>
 <body>
@@ -701,13 +369,459 @@
           <span class="user-name" id="userNameDisplay">mvarsanyi</span>
           <button class="user-edit" id="editNameBtn" type="button">Név szerkesztése</button>
         </div>
-        <button class="logout-btn" id="logoutBtn" type="button" title="Kilépés / Játékos váltása" aria-label="Kilépés">
-          ↪
-        </button>
+        <button class="logout-btn" id="logoutBtn" type="button" title="Kilépés / Játékos váltása" aria-label="Kilépés">↪</button>
       </div>
     </div>
   </header>
 
   <main class="container">
     <section class="top-grid">
-      <!-- Végső gy
+      <div class="panel-card">
+        <div>
+          <div class="panel-header">
+            <div class="panel-title">
+              <span class="icon-gold">🏆</span>
+              <span>Végső győztes tipp (2027 VB)</span>
+            </div>
+            <span class="status-pill status-waiting" id="winnerStatusPill">Nincs leadva</span>
+          </div>
+          <p class="panel-desc">
+            Tippeld meg a 2027. január 3-i döntő győztesét! A torna rajtjáig (dec. 11. 20:00) bármikor módosítható (+15 bónuszpont).
+          </p>
+        </div>
+
+        <div class="winner-form">
+          <select class="winner-select" id="winnerSelect" aria-label="Végső győztes kiválasztása">
+            <option value="">— Válassz világbajnokot —</option>
+          </select>
+          <button class="save-btn tall" id="saveWinnerBtn" type="button">Győztes mentése</button>
+        </div>
+
+        <div class="winner-saved-box">
+          <span>Jelenlegi tipped: <strong id="currentWinnerLabel">Még nincs kiválasztva</strong></span>
+          <span>Bónusz: <strong>+15 pont</strong></span>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-header">
+          <div class="panel-title">
+            <span>📊</span>
+            <span>Tabella (Közösségi rangsor)</span>
+          </div>
+          <span class="badge-pill" id="leaderCountBadge">1 játékos</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Játékos</th>
+                <th>Tippek</th>
+                <th>VB Győztes</th>
+                <th style="text-align: right;">Pont</th>
+              </tr>
+            </thead>
+            <tbody id="standingsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-header">
+      <div class="section-title">
+        <span>▦</span>
+        <span>Mérkőzések (1. forduló)</span>
+      </div>
+
+      <div class="controls">
+        <button class="filter-btn active" data-filter="all" type="button">Összes (12)</button>
+        <button class="filter-btn" data-filter="pending" type="button">Tippelésre vár</button>
+        <button class="filter-btn" data-filter="saved" type="button">Mentett tipp</button>
+        <button class="ghost-btn" id="clearTipsBtn" type="button">Tippek törlése</button>
+      </div>
+    </div>
+
+    <section class="matches-grid" id="matchesGrid"></section>
+  </main>
+
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-card">
+      <div>
+        <div class="modal-title">Kiléptél a munkamenetből</div>
+        <div class="modal-sub">Válassz meglévő játékost a tabelláról, vagy lépj be új névvel!</div>
+      </div>
+      <div class="user-list" id="savedUsersList"></div>
+      <div class="new-user-row">
+        <input type="text" class="text-input" id="newUserInput" placeholder="Új játékos neve..." />
+        <button class="save-btn tall" id="loginNewUserBtn" type="button">Belépés</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Mentve!</div>
+
+  <script>
+    const CANDIDATES = [
+      "Luke Littler (ENG)",
+      "Luke Humphries (ENG)",
+      "Michael van Gerwen (NED)",
+      "Gary Anderson (SCO)",
+      "Gerwyn Price (WAL)",
+      "Gian van Veen (NED)",
+      "Stephen Bunting (ENG)",
+      "Jonny Clayton (WAL)",
+      "Nathan Aspinall (ENG)",
+      "Chris Dobey (ENG)",
+      "James Wade (ENG)",
+      "Josh Rock (NIR)",
+      "Danny Noppert (NED)",
+      "Rob Cross (ENG)",
+      "Damon Heta (AUS)",
+      "Wessel Nijman (NED)",
+      "Beau Greaves (ENG)",
+      "Borbély András (HUN)"
+    ];
+
+    const MATCHES = [
+      { id: "m01", num: "01.", round: "1. FORDULÓ", format: "3 nyert szettig (Bo5)", maxSets: 3, kickoff: "2026. dec. 11. 20:00", p1: { name: "Joe Cullen", country: "Anglia" }, p2: { name: "Tommy Morris", country: "Anglia" }, result: null },
+      { id: "m02", num: "02.", round: "1. FORDULÓ", format: "3 nyert szettig (Bo5)", maxSets: 3, kickoff: "2026. dec. 11. 20:45", p1: { name: "Max Hopp", country: "Németország" }, p2: { name: "Greg Ritchie", country: "Skócia" }, result: null },
+      { id: "m03", num: "03.", round: "1. FORDULÓ", format: "3 nyert szettig (Bo5)", maxSets: 3, kickoff: "2026. dec. 11. 21:30", p1: { name: "Luke Littler", country: "Anglia" }, p2: { name: "Christian Kist", country: "Hollandia" }, result: null },
+      { id: "m04", num: "04.", round: "1. FORDULÓ", format: "3 nyert szettig (Bo5)", maxSets: 3, kickoff: "2026. dec. 11. 22:15", p1: { name: "Jeffrey de Graaf", country: "Svédország" }, p2: { name: "David Fidler", country: "Csehország" }, result: null },
+      { id: "m05", num: "05.", round: "1. FORDULÓ", format: "3 nyert szettig (Bo5)", maxSets: 3, kickoff: "2026. dec. 12. 13:30", p1: { name: "Scott Williams", country: "Anglia" }, p2: { name: "Jeffrey de Zwaan", country: "Hollandia" }, result: null },
+      { id: "m06", num: "06.", round: "1. FORDULÓ", format: "3 nyert szettig (Bo5)", maxSets: 3, kickoff: "2026. dec. 12. 14:15", p1: { name: "Cameron Menzies", country: "Skócia" }, p2: { name: "Jack Drayton", country: "Anglia" }, result: null },
+      { id: "m07", num: "07.", round: "1. FORDULÓ", format: "3 nyert szettig (Bo5)", maxSets: 3, kickoff: "2026. dec. 12. 15:00", p1: { name: "Callan Rydz", country: "Anglia" }, p2: { name: "Kaya Baysal", country: "Törökország" }, result: null },
+      { id: "m08", num: "08.", round: "1. FORDULÓ", format: "3 nyert szettig (Bo5)", maxSets: 3, kickoff: "2026. dec. 12. 15:45", p1: { name: "Wessel Nijman", country: "Hollandia" }, p2: { name: "Jamai van den Herik", country: "Hollandia" }, result: null },
+      { id: "m09", num: "09.", round: "1. FORDULÓ", format: "3 nyert szettig (Bo5)", maxSets: 3, kickoff: "2026. dec. 12. 20:00", p1: { name: "Maik Kuivenhoven", country: "Hollandia" }, p2: { name: "Adam Sevada", country: "USA" }, result: null },
+      { id: "m10", num: "10.", round: "1. FORDULÓ", format: "3 nyert szettig (Bo5)", maxSets: 3, kickoff: "2026. dec. 12. 20:45", p1: { name: "Niels Zonneveld", country: "Hollandia" }, p2: { name: "Gary Mawson", country: "USA" }, result: null },
+      { id: "m11", num: "11.", round: "1. FORDULÓ", format: "3 nyert szettig (Bo5)", maxSets: 3, kickoff: "2026. dec. 12. 21:30", p1: { name: "James Wade", country: "Anglia" }, p2: { name: "Beau Greaves", country: "Anglia" }, result: null },
+      { id: "m12", num: "12.", round: "1. FORDULÓ", format: "3 nyert szettig (Bo5)", maxSets: 3, kickoff: "2026. dec. 12. 22:15", p1: { name: "Gabriel Clemens", country: "Németország" }, p2: { name: "Mal Cuming", country: "Ausztrália" }, result: null }
+    ];
+
+    const STORAGE_KEY = "pdc_darts_vb_2027_state_v3";
+
+    function createDefaultState() {
+      return {
+        currentUser: "mvarsanyi",
+        users: {
+          mvarsanyi: { tips: {}, winner: "" }
+        }
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object" || !parsed.users || typeof parsed.users !== "object") {
+          return createDefaultState();
+        }
+        return parsed;
+      } catch (_) {
+        return createDefaultState();
+      }
+    }
+
+    let appState = loadState();
+    let activeFilter = "all";
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (_) {}
+    }
+
+    function getCurrentUserData() {
+      if (!appState.currentUser) return { tips: {}, winner: "" };
+      if (!appState.users[appState.currentUser]) {
+        appState.users[appState.currentUser] = { tips: {}, winner: "" };
+      }
+      return appState.users[appState.currentUser];
+    }
+
+    const toastEl = document.getElementById("toast");
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    const winnerSelect = document.getElementById("winnerSelect");
+    CANDIDATES.forEach(name => {
+      const opt = document.createElement("option");
+      opt.value = name;
+      opt.textContent = name;
+      winnerSelect.appendChild(opt);
+    });
+
+    function calculateUserPoints(userData) {
+      let pts = 0;
+      const userTips = userData && userData.tips ? userData.tips : {};
+      MATCHES.forEach(m => {
+        const t = userTips[m.id];
+        if (!t || !m.result) return;
+        const tipWinner = t.s1 > t.s2 ? 1 : 2;
+        const realWinner = m.result.s1 > m.result.s2 ? 1 : 2;
+        if (t.s1 === m.result.s1 && t.s2 === m.result.s2) pts += 5;
+        else if (tipWinner === realWinner) pts += 2;
+      });
+      return pts;
+    }
+
+    function renderUserHeader() {
+      const name = appState.currentUser || "Kilépett";
+      document.getElementById("userNameDisplay").textContent = name;
+      const clean = name.trim();
+      document.getElementById("userAvatar").textContent = clean.length >= 2
+        ? clean.slice(0, 2).toUpperCase()
+        : (clean[0] || "K").toUpperCase();
+    }
+
+    function renderWinnerBox() {
+      const uData = getCurrentUserData();
+      const pill = document.getElementById("winnerStatusPill");
+      const label = document.getElementById("currentWinnerLabel");
+      winnerSelect.value = uData.winner || "";
+
+      if (uData.winner) {
+        pill.textContent = "Tipp mentve";
+        pill.className = "status-pill status-saved";
+        label.textContent = uData.winner;
+      } else {
+        pill.textContent = "Nincs leadva";
+        pill.className = "status-pill status-waiting";
+        label.textContent = "Még nincs kiválasztva";
+      }
+    }
+
+    function renderStandings() {
+      const tbody = document.getElementById("standingsBody");
+      const entries = Object.entries(appState.users).map(([name, data]) => ({
+        name,
+        tipCount: Object.keys((data && data.tips) || {}).length,
+        winner: (data && data.winner) || "—",
+        points: calculateUserPoints(data)
+      }));
+
+      entries.sort((a, b) => b.points - a.points || b.tipCount - a.tipCount || a.name.localeCompare(b.name));
+      document.getElementById("leaderCountBadge").textContent = `${entries.length} játékos`;
+
+      tbody.innerHTML = entries.map((row, idx) => {
+        const isCurrent = row.name === appState.currentUser;
+        return `
+          <tr class="${isCurrent ? "active-row" : ""}">
+            <td><span class="rank-badge ${idx === 0 ? "rank-1" : ""}">${idx + 1}</span></td>
+            <td><strong>${row.name}</strong>${isCurrent ? " (te)" : ""}</td>
+            <td>${row.tipCount} / ${MATCHES.length}</td>
+            <td>${row.winner}</td>
+            <td class="pts-cell">${row.points} p</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function isValidBestOfSetTip(s1, s2, winSets) {
+      if (!Number.isInteger(s1) || !Number.isInteger(s2)) return false;
+      if (s1 < 0 || s2 < 0) return false;
+      if (s1 === winSets && s2 < winSets) return true;
+      if (s2 === winSets && s1 < winSets) return true;
+      return false;
+    }
+
+    function renderMatches() {
+      const uData = getCurrentUserData();
+      const grid = document.getElementById("matchesGrid");
+      const tipsMap = uData.tips || {};
+
+      const filtered = MATCHES.filter(m => {
+        const hasTip = Boolean(tipsMap[m.id]);
+        if (activeFilter === "pending") return !hasTip;
+        if (activeFilter === "saved") return hasTip;
+        return true;
+      });
+
+      grid.innerHTML = filtered.map(m => {
+        const saved = tipsMap[m.id];
+        const val1 = saved ? saved.s1 : "";
+        const val2 = saved ? saved.s2 : "";
+        const statusClass = saved ? "status-saved" : "status-waiting";
+        const statusText = saved ? "Tipp mentve" : "Tippelésre vár";
+        const tipText = saved
+          ? `Tipped: <strong>${saved.s1} : ${saved.s2}</strong>`
+          : `Tipped: <strong>- : -</strong>`;
+
+        return `
+          <article class="match-card" data-id="${m.id}">
+            <div class="match-top">
+              <div class="round-info">${m.num} ${m.round} <span>· ${m.format}</span></div>
+              <span class="status-pill ${statusClass}">${statusText}</span>
+            </div>
+            <div class="match-body">
+              <div class="player">
+                <span class="player-name">${m.p1.name}</span>
+                <span class="player-country">${m.p1.country}</span>
+              </div>
+              <div class="vs-box">
+                <span class="vs-badge">VS</span>
+                <span class="kickoff">🕒 ${m.kickoff}</span>
+              </div>
+              <div class="player right">
+                <span class="player-name">${m.p2.name}</span>
+                <span class="player-country">${m.p2.country}</span>
+              </div>
+            </div>
+            <div class="match-footer">
+              <div class="tip-summary">${tipText}</div>
+              <div class="tip-controls">
+                <input type="number" min="0" max="${m.maxSets}" class="score-input s1-input" value="${val1}" placeholder="-" />
+                <span class="colon">:</span>
+                <input type="number" min="0" max="${m.maxSets}" class="score-input s2-input" value="${val2}" placeholder="-" />
+                <button class="save-btn" type="button">Mentés</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderAll() {
+      renderUserHeader();
+      renderWinnerBox();
+      renderStandings();
+      renderMatches();
+    }
+
+    document.getElementById("matchesGrid").addEventListener("click", (e) => {
+      if (!e.target.classList.contains("save-btn")) return;
+      if (!appState.currentUser) { openAuthModal(); return; }
+      const card = e.target.closest(".match-card");
+      const id = card.dataset.id;
+      const match = MATCHES.find(m => m.id === id);
+      const s1 = parseInt(card.querySelector(".s1-input").value, 10);
+      const s2 = parseInt(card.querySelector(".s2-input").value, 10);
+
+      if (!isValidBestOfSetTip(s1, s2, match.maxSets)) {
+        showToast(`Érvénytelen szettarány! (${match.maxSets} nyert szettig tart.)`);
+        return;
+      }
+
+      const uData = getCurrentUserData();
+      uData.tips[id] = { s1, s2, savedAt: new Date().toISOString() };
+      saveState();
+      renderAll();
+      showToast(`Tipp mentve: ${match.p1.name} ${s1}–${s2} ${match.p2.name}`);
+    });
+
+    document.getElementById("saveWinnerBtn").addEventListener("click", () => {
+      if (!appState.currentUser) { openAuthModal(); return; }
+      const selected = winnerSelect.value;
+      if (!selected) {
+        showToast("Előbb válassz egy játékost a listából!");
+        return;
+      }
+      const uData = getCurrentUserData();
+      uData.winner = selected;
+      saveState();
+      renderAll();
+      showToast(`Végső győztes mentve: ${selected}`);
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        renderMatches();
+      });
+    });
+
+    document.getElementById("clearTipsBtn").addEventListener("click", () => {
+      if (!appState.currentUser) return;
+      const uData = getCurrentUserData();
+      if (!Object.keys(uData.tips).length && !uData.winner) return;
+      if (confirm(`Biztosan törlöd ${appState.currentUser} összes tippjét?`)) {
+        uData.tips = {};
+        uData.winner = "";
+        saveState();
+        renderAll();
+        showToast("Tippek törölve.");
+      }
+    });
+
+    document.getElementById("editNameBtn").addEventListener("click", () => {
+      const oldName = appState.currentUser;
+      if (!oldName) { openAuthModal(); return; }
+      const next = prompt("Add meg az új nevet:", oldName);
+      if (!next || !next.trim() || next.trim() === oldName) return;
+      const clean = next.trim();
+      if (appState.users[clean]) {
+        showToast("Ez a név már létezik a tabellán!");
+        return;
+      }
+      appState.users[clean] = appState.users[oldName];
+      delete appState.users[oldName];
+      appState.currentUser = clean;
+      saveState();
+      renderAll();
+      showToast("Név frissítve!");
+    });
+
+    const authModal = document.getElementById("authModal");
+    const savedUsersList = document.getElementById("savedUsersList");
+    const newUserInput = document.getElementById("newUserInput");
+
+    function openAuthModal() {
+      const names = Object.keys(appState.users);
+      savedUsersList.innerHTML = names.map(name => `
+        <button class="user-switch-btn" type="button" data-user="${name}">
+          <span>👤 ${name}</span>
+          <span style="color: var(--accent); font-size: 12px;">Belépés →</span>
+        </button>
+      `).join("");
+      newUserInput.value = "";
+      authModal.classList.add("open");
+    }
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      appState.currentUser = null;
+      saveState();
+      renderUserHeader();
+      openAuthModal();
+    });
+
+    savedUsersList.addEventListener("click", (e) => {
+      const btn = e.target.closest(".user-switch-btn");
+      if (!btn) return;
+      appState.currentUser = btn.dataset.user;
+      saveState();
+      authModal.classList.remove("open");
+      renderAll();
+      showToast(`Belépve: ${appState.currentUser}`);
+    });
+
+    document.getElementById("loginNewUserBtn").addEventListener("click", () => {
+      const name = newUserInput.value.trim();
+      if (!name) {
+        showToast("Adj meg egy nevet a belépéshez!");
+        return;
+      }
+      if (!appState.users[name]) {
+        appState.users[name] = { tips: {}, winner: "" };
+      }
+      appState.currentUser = name;
+      saveState();
+      authModal.classList.remove("open");
+      renderAll();
+      showToast(`Üdv, ${name}!`);
+    });
+
+    renderAll();
+    if (!appState.currentUser) {
+      openAuthModal();
+    }
+  </script>
+</body>
+</html>

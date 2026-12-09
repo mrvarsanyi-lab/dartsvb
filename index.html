@@ -986,28 +986,58 @@ let currentUser = null;
         };
 
         // 3. Real-time Firestore Synchronization (Rule 2: Simple collection queries, sort in JS)
+       if (typeof window.unsubscribers === "undefined") {
+            window.unsubscribers = [];
+        }
+        if (typeof unsubscribers === "undefined") {
+            var unsubscribers = window.unsubscribers;
+        }
+
         function cleanupListeners() {
-            unsubscribers.forEach(unsub => unsub());
-            unsubscribers = [];
+            const list = Array.isArray(window.unsubscribers)
+                ? window.unsubscribers
+                : (Array.isArray(unsubscribers) ? unsubscribers : []);
+            list.forEach(unsub => {
+                if (typeof unsub === 'function') {
+                    try { unsub(); } catch (e) {}
+                }
+            });
+            if (Array.isArray(window.unsubscribers)) window.unsubscribers = [];
+            if (Array.isArray(unsubscribers)) unsubscribers.length = 0;
         }
 
         function startRealtimeSync() {
             cleanupListeners();
 
-            document.getElementById('app-loader').classList.add('hidden');
-            document.getElementById('auth-view').classList.add('hidden');
-            document.getElementById('dashboard-view').classList.remove('hidden');
-            updateHeaderUser();
+            if (typeof tournamentSettings === "undefined") {
+                window.tournamentSettings = {};
+            }
+
+            document.getElementById('app-loader')?.classList.add('hidden');
+            document.getElementById('auth-view')?.classList.add('hidden');
+            document.getElementById('dashboard-view')?.classList.remove('hidden');
+            if (typeof updateHeaderUser === "function") {
+                updateHeaderUser();
+            }
 
             // Listener 1: Tournament Settings
             const unsubSettings = onSnapshot(getPublicDoc('settings', 'tournament'), (docSnap) => {
                 if (docSnap.exists()) {
-                    tournamentSettings = { ...tournamentSettings, ...docSnap.data() };
+                    const currentSettings = typeof tournamentSettings !== "undefined" ? tournamentSettings : window.tournamentSettings;
+                    const merged = { ...currentSettings, ...docSnap.data() };
+                    window.tournamentSettings = merged;
+                    if (typeof tournamentSettings !== "undefined") {
+                        tournamentSettings = merged;
+                    }
                 }
-                renderAll();
+                if (typeof renderAll === "function") {
+                    renderAll();
+                }
             }, (err) => console.error("Settings snapshot error:", err));
 
-            // Listener 2: All Users
+            if (typeof unsubSettings === "function") {
+                window.unsubscribers.push(unsubSettings);
+            }
             const unsubUsers = onSnapshot(getPublicCol('users'), (snapshot) => {
                 const updatedUsers = {};
                 snapshot.forEach(doc => {

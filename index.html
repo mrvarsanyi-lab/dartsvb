@@ -1,2101 +1,829 @@
 <!DOCTYPE html>
-<html lang="hu" class="dark">
+<html lang="hu">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PDC Darts VB Tippjáték - Ally Pally Közösségi Bajnokság</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Oswald for sports headers -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Oswald', 'sans-serif'],
-                    },
-                    colors: {
-                        ally: {
-                            950: '#070b14',
-                            900: '#0d1424',
-                            800: '#152036',
-                            700: '#1e2d4a',
-                            gold: '#f59e0b',
-                            green: '#10b981',
-                            red: '#ef4444'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            background-color: #070b14;
-            color: #f8fafc;
-            background-image: 
-                radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.08) 0%, transparent 45%),
-                radial-gradient(circle at 85% 20%, rgba(239, 68, 68, 0.08) 0%, transparent 45%),
-                radial-gradient(circle at 50% 80%, rgba(245, 158, 11, 0.05) 0%, transparent 50%);
-            background-attachment: fixed;
-        }
-        /* Custom scrollbar */
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: #0d1424; }
-        ::-webkit-scrollbar-thumb { background: #1e2d4a; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #2d426b; }
-        
-        input[type="number"]::-webkit-inner-spin-button,
-        input[type="number"]::-webkit-outer-spin-button {
-            -webkit-appearance: none;
-            margin: 0;
-        }
-        input[type="number"] {
-            -moz-appearance: textfield;
-        }
-        .dartboard-ring {
-            box-shadow: 0 0 25px rgba(16, 185, 129, 0.15), inset 0 0 15px rgba(245, 158, 11, 0.1);
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDC Darts VB Tippjáték – 2026/27</title>
+  <style>
+    :root {
+      --bg-main: #070d12;
+      --bg-card: #0e1a22;
+      --bg-card-alt: #13222c;
+      --bg-input: #091218;
+      --border: #1e3442;
+      --border-hover: #2d5166;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #10232e 0%, var(--bg-main) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
+    }
+
+    /* Topbar */
+    .topbar {
+      background: rgba(11, 20, 27, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .badge-pill {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .user-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 10px;
+    }
+
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: #14532d;
+      color: #6ee7b7;
+      font-weight: 700;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+    }
+
+    .user-meta {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .user-name {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .user-edit {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 11px;
+      text-align: left;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .user-edit:hover {
+      color: var(--accent);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+    }
+
+    .info-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .info-banner strong {
+      color: var(--text);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn, .ghost-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .filter-btn:hover, .ghost-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--text);
+    }
+
+    .filter-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 700;
+      margin-top: 2px;
+      color: var(--text);
+    }
+
+    /* Matches Grid */
+    .matches-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .matches-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .match-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color 0.15s ease;
+    }
+
+    .match-card:hover {
+      border-color: var(--border-hover);
+    }
+
+    .match-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .round-info {
+      color: var(--accent);
+    }
+
+    .round-info span {
+      color: var(--text-dim);
+      font-weight: 500;
+    }
+
+    .status-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      text-transform: none;
+      letter-spacing: 0;
+      font-weight: 600;
+    }
+
+    .status-waiting {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .status-saved {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .match-body {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 0;
+    }
+
+    .player {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .player.right {
+      text-align: right;
+      align-items: flex-end;
+    }
+
+    .player-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .player-country {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .vs-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .vs-badge {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .kickoff {
+      font-size: 11px;
+      color: var(--text-dim);
+      white-space: nowrap;
+    }
+
+    .match-footer {
+      border-top: 1px solid rgba(30, 52, 66, 0.7);
+      padding-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tip-summary {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .tip-summary strong {
+      color: var(--text);
+    }
+
+    .tip-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .score-input {
+      width: 44px;
+      height: 32px;
+      text-align: center;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .score-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .colon {
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .save-btn {
+      background: var(--accent);
+      color: #04130d;
+      border: none;
+      border-radius: 7px;
+      height: 32px;
+      padding: 0 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .save-btn:hover {
+      background: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f2922;
+      border: 1px solid var(--accent);
+      color: #d1fae5;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: 0.2s ease;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-500 selection:text-white">
-
-    <!-- Toast Notification Container -->
-    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
-
-    <!-- Custom Confirmation / Details Modal -->
-    <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-        <div class="bg-ally-900 border border-slate-700/80 rounded-2xl max-w-lg w-full p-6 shadow-2xl transform transition-all">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
-                <h3 id="modal-title" class="text-xl font-display uppercase tracking-wide text-white flex items-center gap-2"></h3>
-                <button onclick="closeModal()" class="text-slate-400 hover:text-white p-1 rounded-lg transition">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
-            </div>
-            <div id="modal-body" class="text-slate-300 text-sm max-h-[65vh] overflow-y-auto pr-1"></div>
-            <div id="modal-footer" class="mt-6 flex justify-end gap-3 border-t border-slate-800 pt-4"></div>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">◎</div>
+        <div>
+          <div class="brand-title-row">
+            <span class="brand-title">PDC DARTS VB</span>
+            <span class="badge-pill">Tippjáték</span>
+          </div>
+          <div class="brand-sub">Alexandra Palace · 2026. dec. 11. – 2027. jan. 3.</div>
         </div>
+      </div>
+
+      <div class="user-box">
+        <div class="avatar" id="userAvatar">MV</div>
+        <div class="user-meta">
+          <span class="user-name" id="userNameDisplay">mvarsanyi</span>
+          <button class="user-edit" id="editNameBtn" type="button">Név szerkesztése</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="info-banner">
+      <div>
+        <strong>Rajt: 2026. december 11. (20:00 CET)</strong> — 1. forduló (3 nyert szettig / Bo5). Add meg a várt szettarányt (pl. <strong>3 : 1</strong>), majd kattints a <strong>Mentés</strong> gombra.
+      </div>
+      <div id="syncNote">Helyi mentés aktív (böngésző)</div>
     </div>
 
-    <!-- Top Navigation Bar -->
-    <header class="sticky top-0 z-40 bg-ally-900/90 backdrop-blur-md border-b border-slate-800/80 shadow-lg">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 sm:h-20">
-                <!-- Brand / Logo -->
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-emerald-600 via-ally-800 to-red-600 p-0.5 shadow-lg flex-shrink-0">
-                        <div class="w-full h-full bg-ally-950 rounded-[10px] flex items-center justify-center relative overflow-hidden">
-                            <i class="fa-solid fa-bullseye text-emerald-400 text-xl sm:text-2xl"></i>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <span class="font-display text-lg sm:text-2xl font-bold tracking-wider uppercase text-white">PDC DARTS VB</span>
-                            <span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-400 border border-amber-500/30 rounded-full">Tippjáték</span>
-                        </div>
-                        <p class="text-xs text-slate-400 hidden sm:block">Alexandra Palace Közösségi Bajnokság</p>
-                    </div>
-                </div>
+    <div class="stats-strip">
+      <div class="stat-card">
+        <div class="stat-label">Leadott tippek</div>
+        <div class="stat-value" id="statTips">0 / 0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Következő szakasz</div>
+        <div class="stat-value">Dec. 11. 20:00</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Formátum (1. kör)</div>
+        <div class="stat-value">Best of 5 (3)</div>
+      </div>
+    </div>
 
-                <!-- User Info & Quick Actions -->
-                <div id="user-header-area" class="flex items-center gap-2 sm:gap-4">
-                    <div class="animate-pulse flex items-center gap-2 text-slate-400 text-sm">
-                        <i class="fa-solid fa-circle-notch fa-spin text-emerald-500"></i>
-                        <span>Csatlakozás...</span>
-                    </div>
-                </div>
+    <div class="section-header">
+      <div class="section-title">
+        <span>▦</span>
+        <span>Mérkőzések (1. forduló)</span>
+      </div>
+
+      <div class="controls">
+        <button class="filter-btn active" data-filter="all" type="button">Összes</button>
+        <button class="filter-btn" data-filter="pending" type="button">Tippelésre vár</button>
+        <button class="filter-btn" data-filter="saved" type="button">Mentett tipp</button>
+        <button class="ghost-btn" id="clearTipsBtn" type="button">Tippek törlése</button>
+      </div>
+    </div>
+
+    <section class="matches-grid" id="matchesGrid"></section>
+  </main>
+
+  <div class="toast" id="toast">Tipp elmentve!</div>
+
+  <script>
+    // 2027-es (2026/27) PDC Darts VB – 1. fordulós mérkőzések (CET időzónában)
+    const MATCHES = [
+      {
+        id: "m01",
+        num: "01.",
+        round: "1. FORDULÓ",
+        format: "3 nyert szettig (Bo5)",
+        maxSets: 3,
+        kickoff: "2026. dec. 11. 20:00",
+        p1: { name: "Joe Cullen", country: "Anglia" },
+        p2: { name: "Tommy Morris", country: "Anglia" }
+      },
+      {
+        id: "m02",
+        num: "02.",
+        round: "1. FORDULÓ",
+        format: "3 nyert szettig (Bo5)",
+        maxSets: 3,
+        kickoff: "2026. dec. 11. 20:45",
+        p1: { name: "Max Hopp", country: "Németország" },
+        p2: { name: "Greg Ritchie", country: "Skócia" }
+      },
+      {
+        id: "m03",
+        num: "03.",
+        round: "1. FORDULÓ",
+        format: "3 nyert szettig (Bo5)",
+        maxSets: 3,
+        kickoff: "2026. dec. 11. 21:30",
+        p1: { name: "Luke Littler", country: "Anglia" },
+        p2: { name: "Christian Kist", country: "Hollandia" }
+      },
+      {
+        id: "m04",
+        num: "04.",
+        round: "1. FORDULÓ",
+        format: "3 nyert szettig (Bo5)",
+        maxSets: 3,
+        kickoff: "2026. dec. 11. 22:15",
+        p1: { name: "Jeffrey de Graaf", country: "Svédország" },
+        p2: { name: "David Fidler", country: "Csehország" }
+      },
+      {
+        id: "m05",
+        num: "05.",
+        round: "1. FORDULÓ",
+        format: "3 nyert szettig (Bo5)",
+        maxSets: 3,
+        kickoff: "2026. dec. 12. 13:30",
+        p1: { name: "Scott Williams", country: "Anglia" },
+        p2: { name: "Jeffrey de Zwaan", country: "Hollandia" }
+      },
+      {
+        id: "m06",
+        num: "06.",
+        round: "1. FORDULÓ",
+        format: "3 nyert szettig (Bo5)",
+        maxSets: 3,
+        kickoff: "2026. dec. 12. 14:15",
+        p1: { name: "Cameron Menzies", country: "Skócia" },
+        p2: { name: "Jack Drayton", country: "Anglia" }
+      },
+      {
+        id: "m07",
+        num: "07.",
+        round: "1. FORDULÓ",
+        format: "3 nyert szettig (Bo5)",
+        maxSets: 3,
+        kickoff: "2026. dec. 12. 15:00",
+        p1: { name: "Callan Rydz", country: "Anglia" },
+        p2: { name: "Kaya Baysal", country: "Törökország" }
+      },
+      {
+        id: "m08",
+        num: "08.",
+        round: "1. FORDULÓ",
+        format: "3 nyert szettig (Bo5)",
+        maxSets: 3,
+        kickoff: "2026. dec. 12. 15:45",
+        p1: { name: "Wessel Nijman", country: "Hollandia" },
+        p2: { name: "Jamai van den Herik", country: "Hollandia" }
+      },
+      {
+        id: "m09",
+        num: "09.",
+        round: "1. FORDULÓ",
+        format: "3 nyert szettig (Bo5)",
+        maxSets: 3,
+        kickoff: "2026. dec. 12. 20:00",
+        p1: { name: "Maik Kuivenhoven", country: "Hollandia" },
+        p2: { name: "Adam Sevada", country: "USA" }
+      },
+      {
+        id: "m10",
+        num: "10.",
+        round: "1. FORDULÓ",
+        format: "3 nyert szettig (Bo5)",
+        maxSets: 3,
+        kickoff: "2026. dec. 12. 20:45",
+        p1: { name: "Niels Zonneveld", country: "Hollandia" },
+        p2: { name: "Gary Mawson", country: "USA" }
+      },
+      {
+        id: "m11",
+        num: "11.",
+        round: "1. FORDULÓ",
+        format: "3 nyert szettig (Bo5)",
+        maxSets: 3,
+        kickoff: "2026. dec. 12. 21:30",
+        p1: { name: "James Wade", country: "Anglia" },
+        p2: { name: "Beau Greaves", country: "Anglia" }
+      },
+      {
+        id: "m12",
+        num: "12.",
+        round: "1. FORDULÓ",
+        format: "3 nyert szettig (Bo5)",
+        maxSets: 3,
+        kickoff: "2026. dec. 12. 22:15",
+        p1: { name: "Gabriel Clemens", country: "Németország" },
+        p2: { name: "Mal Cuming", country: "Ausztrália" }
+      }
+    ];
+
+    const STORAGE_KEY_TIPS = "pdc_darts_vb_2027_tips_v1";
+    const STORAGE_KEY_USER = "pdc_darts_vb_2027_user_v1";
+
+    let tips = JSON.parse(localStorage.getItem(STORAGE_KEY_TIPS) || "{}");
+    let userName = localStorage.getItem(STORAGE_KEY_USER) || "mvarsanyi";
+    let activeFilter = "all";
+
+    const matchesGrid = document.getElementById("matchesGrid");
+    const statTips = document.getElementById("statTips");
+    const userNameDisplay = document.getElementById("userNameDisplay");
+    const userAvatar = document.getElementById("userAvatar");
+    const toastEl = document.getElementById("toast");
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2000);
+    }
+
+    function updateUserUI() {
+      userNameDisplay.textContent = userName;
+      const clean = userName.trim();
+      userAvatar.textContent = clean.length >= 2
+        ? clean.slice(0, 2).toUpperCase()
+        : (clean[0] || "M").toUpperCase();
+    }
+
+    function updateStats() {
+      const savedCount = MATCHES.filter(m => Boolean(tips[m.id])).length;
+      statTips.textContent = `${savedCount} / ${MATCHES.length}`;
+    }
+
+    function isValidBestOfSetTip(s1, s2, winSets) {
+      if (!Number.isInteger(s1) || !Number.isInteger(s2)) return false;
+      if (s1 < 0 || s2 < 0) return false;
+      if (s1 === winSets && s2 < winSets) return true;
+      if (s2 === winSets && s1 < winSets) return true;
+      return false;
+    }
+
+    function renderMatches() {
+      const filtered = MATCHES.filter(m => {
+        const hasTip = Boolean(tips[m.id]);
+        if (activeFilter === "pending") return !hasTip;
+        if (activeFilter === "saved") return hasTip;
+        return true;
+      });
+
+      matchesGrid.innerHTML = filtered.map(m => {
+        const saved = tips[m.id];
+        const val1 = saved ? saved.s1 : "";
+        const val2 = saved ? saved.s2 : "";
+        const statusClass = saved ? "status-saved" : "status-waiting";
+        const statusText = saved ? "Tipp mentve" : "Tippelésre vár";
+        const tipText = saved
+          ? `Tipped: <strong>${saved.s1} : ${saved.s2}</strong>`
+          : `Tipped: <strong>- : -</strong>`;
+
+        return `
+          <article class="match-card" data-id="${m.id}">
+            <div class="match-top">
+              <div class="round-info">${m.num} ${m.round} <span>· ${m.format}</span></div>
+              <span class="status-pill ${statusClass}">${statusText}</span>
             </div>
-        </div>
-    </header>
 
-    <!-- Main Application Content -->
-    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        
-        <!-- Loading Screen -->
-        <div id="app-loader" class="flex flex-col items-center justify-center py-20 text-center">
-            <div class="w-16 h-16 border-4 border-emerald-500/30 border-t-emerald-500 rounded-full animate-spin mb-4"></div>
-            <h2 class="text-xl font-display uppercase tracking-wide text-white">Tábla előkészítése...</h2>
-            <p class="text-slate-400 text-sm mt-1">Kapcsolódás a közösségi adatbázishoz</p>
-        </div>
+            <div class="match-body">
+              <div class="player">
+                <span class="player-name">${m.p1.name}</span>
+                <span class="player-country">${m.p1.country}</span>
+              </div>
 
-        <!-- Profile Setup / Auth View -->
-        <div id="auth-view" class="hidden max-w-md mx-auto my-8">
-            <div class="bg-ally-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl dartboard-ring">
-                <div class="text-center mb-6">
-                    <div class="w-16 h-16 mx-auto bg-emerald-500/10 border border-emerald-500/30 rounded-2xl flex items-center justify-center mb-4">
-                        <i class="fa-solid fa-trophy text-3xl text-amber-400"></i>
-                    </div>
-                    <h1 class="text-2xl sm:text-3xl font-display uppercase tracking-wide text-white">Belépés a Tippjátékba</h1>
-                    <p class="text-slate-400 text-sm mt-2">Add meg a neved, amivel a közösségi tabellán szerepelni szeretnél! (Ha már regisztráltál egy névvel és PIN-nel, ugyanazzal a névvel és PIN-nel bárhonnan visszaléphetsz.)</p>
-                </div>
+              <div class="vs-box">
+                <span class="vs-badge">VS</span>
+                <span class="kickoff">🕒 ${m.kickoff}</span>
+              </div>
 
-                <!-- Community Join / Login Form -->
-                <form id="quick-join-form" class="space-y-4">
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Játékosnév / Becenév *</label>
-                        <div class="relative">
-                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
-                                <i class="fa-solid fa-user"></i>
-                            </span>
-                            <input type="text" id="join-display-name" required maxlength="28" placeholder="Pl. Nagy Péter vagy MightyMike180"
-                                class="w-full bg-ally-950 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl pl-10 pr-4 py-3 text-white placeholder-slate-500 text-sm outline-none transition">
-                        </div>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Saját 4 jegyű PIN kód (opcionális, de ajánlott)</label>
-                        <div class="relative">
-                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
-                                <i class="fa-solid fa-key"></i>
-                            </span>
-                            <input type="password" id="join-user-pin" maxlength="12" placeholder="Pl. 1234 (hogy más eszközről is beléphess)"
-                                class="w-full bg-ally-950 border border-slate-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl pl-10 pr-4 py-3 text-white placeholder-slate-500 text-sm outline-none transition">
-                        </div>
-                    </div>
-                    <button type="submit" class="w-full bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white font-bold py-3 px-4 rounded-xl shadow-lg shadow-emerald-900/30 transition flex items-center justify-center gap-2">
-                        <span>Belépés és Tippelés indítása</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </button>
-                </form>
-
-                <div class="mt-5 pt-4 border-t border-slate-800/80 text-center">
-                    <button type="button" onclick="openFirebaseConfigModal()" class="text-xs text-slate-500 hover:text-amber-400 transition inline-flex items-center gap-1.5">
-                        <i class="fa-solid fa-gear"></i>
-                        <span>Firebase adatbázis beállítások megtekintése</span>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Logged-in Main Dashboard -->
-        <div id="dashboard-view" class="hidden space-y-6">
-            
-            <!-- Scoring Rules & Status Banner -->
-            <div class="bg-gradient-to-r from-ally-900 via-ally-800 to-ally-900 border border-slate-700/70 rounded-2xl p-4 sm:p-5 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                <div class="flex items-start sm:items-center gap-3.5">
-                    <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center flex-shrink-0 text-amber-400">
-                        <i class="fa-solid fa-star text-xl"></i>
-                    </div>
-                    <div>
-                        <h2 class="font-display uppercase tracking-wide text-base sm:text-lg text-white">Pontozási Rendszer</h2>
-                        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm text-slate-300 mt-0.5">
-                            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>Telitalálat: <strong class="text-emerald-400">3 pont</strong></span>
-                            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-sky-400"></span>Győztes eltalálása: <strong class="text-sky-400">1 pont</strong></span>
-                            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-400"></span>Végső győztes: <strong class="text-amber-400">+20 pont</strong></span>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- User's Personal Quick Stats -->
-                <div id="my-quick-stats" class="flex items-center gap-3 sm:gap-5 bg-ally-950/80 border border-slate-800 rounded-xl px-4 py-2.5 self-start lg:self-auto">
-                    <div class="text-center">
-                        <div class="text-[11px] uppercase tracking-wider text-slate-400">Helyezésem</div>
-                        <div id="stat-my-rank" class="font-display text-xl font-bold text-white">-</div>
-                    </div>
-                    <div class="h-8 w-px bg-slate-800"></div>
-                    <div class="text-center">
-                        <div class="text-[11px] uppercase tracking-wider text-slate-400">Telitalálat</div>
-                        <div id="stat-my-exact" class="font-display text-xl font-bold text-emerald-400">0</div>
-                    </div>
-                    <div class="h-8 w-px bg-slate-800"></div>
-                    <div class="text-center">
-                        <div class="text-[11px] uppercase tracking-wider text-slate-400">Összpont</div>
-                        <div id="stat-my-points" class="font-display text-xl font-bold text-amber-400">0</div>
-                    </div>
-                </div>
+              <div class="player right">
+                <span class="player-name">${m.p2.name}</span>
+                <span class="player-country">${m.p2.country}</span>
+              </div>
             </div>
 
-            <!-- Navigation Tabs -->
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
-                <div class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 w-full sm:w-auto">
-                    <button onclick="switchTab('predictions')" id="tab-btn-predictions" class="tab-btn px-4 py-2.5 rounded-xl font-semibold text-sm flex items-center gap-2 transition bg-emerald-600 text-white shadow-lg shadow-emerald-950">
-                        <i class="fa-solid fa-bullseye"></i>
-                        <span>Tippelés</span>
-                        <span id="open-matches-badge" class="ml-1 px-1.5 py-0.2 text-xs bg-black/30 rounded-full">0</span>
-                    </button>
-                    <button onclick="switchTab('leaderboard')" id="tab-btn-leaderboard" class="tab-btn px-4 py-2.5 rounded-xl font-semibold text-sm flex items-center gap-2 transition bg-ally-900 text-slate-300 hover:bg-ally-800 border border-slate-800">
-                        <i class="fa-solid fa-ranking-star text-amber-400"></i>
-                        <span>Élő Tabella</span>
-                        <span id="players-count-badge" class="ml-1 px-1.5 py-0.2 text-xs bg-slate-800 text-slate-300 rounded-full">0</span>
-                    </button>
-                    <button onclick="switchTab('admin')" id="tab-btn-admin" class="tab-btn px-4 py-2.5 rounded-xl font-semibold text-sm flex items-center gap-2 transition bg-ally-900 text-slate-300 hover:bg-ally-800 border border-slate-800">
-                        <i class="fa-solid fa-shield-halved text-red-400"></i>
-                        <span>Admin</span>
-                    </button>
-                </div>
-
-                <!-- Round Filter (Visible on Predictions tab) -->
-                <div id="round-filter-container" class="flex items-center gap-2 w-full sm:w-auto justify-end">
-                    <label for="round-filter" class="text-xs text-slate-400">Szűrés:</label>
-                    <select id="round-filter" onchange="renderMatches()" class="bg-ally-900 border border-slate-700 text-slate-200 text-xs sm:text-sm rounded-xl px-3 py-2 outline-none focus:border-emerald-500">
-                        <option value="ALL">Összes mérkőzés</option>
-                        <option value="OPEN">Csak nyitott meccsek</option>
-                        <option value="CLOSED">Lezárt / Eredményes</option>
-                    </select>
-                </div>
+            <div class="match-footer">
+              <div class="tip-summary">${tipText}</div>
+              <div class="tip-controls">
+                <input
+                  type="number"
+                  min="0"
+                  max="${m.maxSets}"
+                  class="score-input s1-input"
+                  value="${val1}"
+                  placeholder="-"
+                  aria-label="${m.p1.name} szettek"
+                />
+                <span class="colon">:</span>
+                <input
+                  type="number"
+                  min="0"
+                  max="${m.maxSets}"
+                  class="score-input s2-input"
+                  value="${val2}"
+                  placeholder="-"
+                  aria-label="${m.p2.name} szettek"
+                />
+                <button class="save-btn" type="button">Mentés</button>
+              </div>
             </div>
-
-            <!-- TAB 1: PREDICTIONS (TIPPELÉS) -->
-            <section id="tab-predictions" class="space-y-6">
-                
-                <!-- Tournament Winner Prediction Card -->
-                <div class="bg-gradient-to-br from-ally-900 via-ally-900 to-amber-950/30 border border-amber-500/40 rounded-2xl p-5 sm:p-6 shadow-xl relative overflow-hidden">
-                    <div class="absolute -right-6 -top-6 text-amber-500/10 pointer-events-none">
-                        <i class="fa-solid fa-trophy text-9xl"></i>
-                    </div>
-                    
-                    <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-                        <div class="space-y-1.5 max-w-xl">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <span class="px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider bg-amber-500 text-ally-950 rounded-md">
-                                    +20 Bónuszpont
-                                </span>
-                                <span id="winner-bet-status-badge" class="px-2.5 py-0.5 text-xs font-semibold rounded-md bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
-                                    Tippelés Nyitva
-                                </span>
-                            </div>
-                            <h3 class="text-xl sm:text-2xl font-display uppercase tracking-wide text-white">Ki nyeri a PDC Darts Világbajnokságot?</h3>
-                            <p class="text-xs sm:text-sm text-slate-300">Tippeld meg a Sid Waddell-trófea végső győztesét! A helyes tipp +20 pontot ér a végső elszámolásnál. <strong class="text-amber-300">A leadott tipp végleges, utólag nem módosítható!</strong></p>
-                            
-                            <!-- Official Tournament Winner Banner if decided -->
-                            <div id="official-tournament-winner-display" class="hidden mt-3 p-3 rounded-xl bg-amber-500/20 border border-amber-400/50 flex items-center gap-3">
-                                <i class="fa-solid fa-crown text-amber-400 text-xl"></i>
-                                <div>
-                                    <div class="text-xs text-amber-300 uppercase font-semibold">A Világbajnokság győztese:</div>
-                                    <div id="official-winner-name" class="text-lg font-display font-bold text-white"></div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Winner Selection Controls -->
-                        <div id="winner-selection-controls" class="w-full lg:w-96 bg-ally-950/90 border border-slate-800 rounded-xl p-4 space-y-3">
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-400 mb-1">Válassz esélyest a listából:</label>
-                                <select id="winner-select" onchange="handleWinnerSelectChange()" class="w-full bg-ally-900 border border-slate-700 focus:border-amber-500 rounded-xl px-3 py-2.5 text-sm text-white outline-none disabled:opacity-60 disabled:cursor-not-allowed">
-                                    <option value="">-- Válassz játékost --</option>
-                                    <option value="Luke Littler">Luke Littler</option>
-                                    <option value="Luke Humphries">Luke Humphries</option>
-                                    <option value="Michael van Gerwen">Michael van Gerwen</option>
-                                    <option value="Gary Anderson">Gary Anderson</option>
-                                    <option value="Stephen Bunting">Stephen Bunting</option>
-                                    <option value="Gerwyn Price">Gerwyn Price</option>
-                                    <option value="Rob Cross">Rob Cross</option>
-                                    <option value="Dave Chisnall">Dave Chisnall</option>
-                                    <option value="Nathan Aspinall">Nathan Aspinall</option>
-                                    <option value="Jonny Clayton">Jonny Clayton</option>
-                                    <option value="Chris Dobey">Chris Dobey</option>
-                                    <option value="Damon Heta">Damon Heta</option>
-                                    <option value="Gian van Veen">Gian van Veen</option>
-                                    <option value="Josh Rock">Josh Rock</option>
-                                    <option value="Peter Wright">Peter Wright</option>
-                                    <option value="Michael Smith">Michael Smith</option>
-                                    <option value="CUSTOM">Egyéb játékos megadása...</option>
-                                </select>
-                            </div>
-                            <div id="winner-custom-wrapper" class="hidden">
-                                <input type="text" id="winner-custom-input" placeholder="Írd be a játékos nevét..." class="w-full bg-ally-900 border border-slate-700 focus:border-amber-500 rounded-xl px-3 py-2 text-sm text-white outline-none disabled:opacity-60 disabled:cursor-not-allowed">
-                            </div>
-                            <div class="flex items-center justify-between gap-2 pt-1">
-                                <div class="text-xs text-slate-400 truncate">
-                                    Jelenlegi tipped: <strong id="current-winner-pick-label" class="text-amber-400">Nincs még</strong>
-                                </div>
-                                <button id="save-winner-btn" onclick="saveTournamentWinnerPick()" class="bg-amber-500 hover:bg-amber-400 text-ally-950 font-bold text-xs sm:text-sm px-4 py-2 rounded-xl transition flex-shrink-0 shadow-md">
-                                    Tipp mentése
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Matches List Header -->
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                    <h3 class="text-xl font-display uppercase tracking-wide text-white flex items-center gap-2">
-                        <i class="fa-solid fa-calendar-days text-emerald-400"></i>
-                        <span>Mérkőzések</span>
-                    </h3>
-                    <span class="text-xs text-slate-400">Add meg a szett eredményt (pl. 3 - 1) és kattints a Mentésre (a leadott tipp utólag nem módosítható)</span>
-                </div>
-
-                <!-- Matches Grid -->
-                <div id="matches-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <!-- Matches injected dynamically -->
-                </div>
-            </section>
-
-            <!-- TAB 2: LEADERBOARD (ÉLŐ TABELLA) -->
-            <section id="tab-leaderboard" class="hidden space-y-4">
-                <div class="bg-ally-900 border border-slate-800 rounded-2xl shadow-xl overflow-hidden">
-                    <div class="p-4 sm:p-6 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div>
-                            <h3 class="text-xl font-display uppercase tracking-wide text-white flex items-center gap-2">
-                                <i class="fa-solid fa-trophy text-amber-400"></i>
-                                <span>Élő Közösségi Ranglista</span>
-                            </h3>
-                            <p class="text-xs text-slate-400 mt-0.5">Kattints bármelyik játékos sorára a tippjei megtekintéséhez!</p>
-                        </div>
-                        <div class="flex items-center gap-2 text-xs text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1.5 rounded-full self-start sm:self-auto">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                            <span>Valós idejű frissítés</span>
-                        </div>
-                    </div>
-
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse">
-                            <thead>
-                                <tr class="bg-ally-950/70 border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400">
-                                    <th class="py-3.5 px-4 text-center w-16">Hely</th>
-                                    <th class="py-3.5 px-4">Játékos</th>
-                                    <th class="py-3.5 px-4">VB Győztes Tipp</th>
-                                    <th class="py-3.5 px-4 text-center" title="Telitalálatok száma (3 pont)">Telitalálat</th>
-                                    <th class="py-3.5 px-4 text-center" title="Csak győztes eltalálása (1 pont)">Győztes</th>
-                                    <th class="py-3.5 px-4 text-center" title="Végső győztes bónusz (+20 pont)">VB Bónusz</th>
-                                    <th class="py-3.5 px-4 text-right">Összpont</th>
-                                </tr>
-                            </thead>
-                            <tbody id="leaderboard-tbody" class="divide-y divide-slate-800/70 text-sm">
-                                <!-- Rows injected dynamically -->
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </section>
-
-            <!-- TAB 3: ADMIN PANEL -->
-            <section id="tab-admin" class="hidden space-y-6">
-                
-                <!-- Admin Access Gate -->
-                <div id="admin-gate-box" class="bg-ally-900 border border-red-500/30 rounded-2xl p-6 max-w-lg mx-auto text-center space-y-4">
-                    <div class="w-14 h-14 rounded-2xl bg-red-500/10 border border-red-500/30 flex items-center justify-center mx-auto text-red-400">
-                        <i class="fa-solid fa-lock text-2xl"></i>
-                    </div>
-                    <h3 class="text-xl font-display uppercase text-white">Adminisztrátori Hozzáférés</h3>
-                    <p class="text-sm text-slate-400">Ez a felület csak a bajnokság szervezőinek érhető el. Ha te vagy a szervező, add meg az Admin PIN kódot a jogosultság aktiválásához.</p>
-                    <form onsubmit="verifyAdminPin(event)" class="flex gap-2 max-w-xs mx-auto">
-                        <input type="password" id="admin-pin-input" placeholder="Admin PIN (alapért: 180180)" required class="flex-1 bg-ally-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white text-center tracking-widest outline-none focus:border-red-500">
-                        <button type="submit" class="bg-red-600 hover:bg-red-500 text-white font-bold px-4 py-2 rounded-xl text-sm transition">Belépés</button>
-                    </form>
-                    <p class="text-[11px] text-slate-500">Tipp: Az elsőként regisztráló felhasználó automatikusan admin jogosultságot kap.</p>
-                </div>
-
-                <!-- Actual Admin Controls -->
-                <div id="admin-controls-box" class="hidden space-y-6">
-                    
-                    <!-- Top Admin Grid: Tournament Winner & Settings -->
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                        
-                        <!-- Card 1: Tournament Winner & Global Settings -->
-                        <div class="bg-ally-900 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4">
-                            <h3 class="text-lg font-display uppercase tracking-wide text-white flex items-center gap-2 border-b border-slate-800 pb-3">
-                                <i class="fa-solid fa-crown text-amber-400"></i>
-                                <span>Torna Végső Győztes & Beállítások</span>
-                            </h3>
-
-                            <!-- Lock/Unlock Winner Betting -->
-                            <div class="flex items-center justify-between bg-ally-950 p-3.5 rounded-xl border border-slate-800">
-                                <div>
-                                    <div class="text-sm font-semibold text-white">Végső győztes tippelés állapota</div>
-                                    <div class="text-xs text-slate-400">Zárold a VB rajtja vagy a negyeddöntők után</div>
-                                </div>
-                                <button id="admin-toggle-winner-lock-btn" onclick="toggleWinnerBettingLock()" class="px-3.5 py-2 rounded-xl text-xs font-bold transition bg-amber-500/20 text-amber-400 border border-amber-500/40 hover:bg-amber-500/30">
-                                    Lezárás
-                                </button>
-                            </div>
-
-                            <!-- Visibility of open match predictions -->
-                            <div class="flex items-center justify-between bg-ally-950 p-3.5 rounded-xl border border-slate-800">
-                                <div>
-                                    <div class="text-sm font-semibold text-white">Nyitott meccsek tippjeinek láthatósága</div>
-                                    <div class="text-xs text-slate-400">Mások láthatják-e a még le nem zárt meccsek tippjeit</div>
-                                </div>
-                                <button id="admin-toggle-visibility-btn" onclick="toggleOpenPredictionsVisibility()" class="px-3.5 py-2 rounded-xl text-xs font-bold transition bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700">
-                                    Rejtett (Ajánlott)
-                                </button>
-                            </div>
-
-                            <!-- Set Official Tournament Winner -->
-                            <div class="space-y-2 pt-2">
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-amber-400">Hivatalos VB Győztes rögzítése (+20 pont kiosztása)</label>
-                                <div class="flex gap-2">
-                                    <input type="text" id="admin-official-winner-input" placeholder="Pl. Luke Littler (üresen hagyva törli)" class="flex-1 bg-ally-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none focus:border-amber-500">
-                                    <button onclick="setOfficialTournamentWinner()" class="bg-amber-500 hover:bg-amber-400 text-ally-950 font-bold px-4 py-2 rounded-xl text-sm transition">
-                                        Rögzít
-                                    </button>
-                                </div>
-                            </div>
-
-                            <!-- Admin PIN & Seed 1st Round -->
-                            <div class="pt-3 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-400">
-                                <span>Jelenlegi Admin PIN: <strong id="display-admin-pin" class="text-white">180180</strong></span>
-                                <div class="flex flex-wrap gap-2">
-                                    <button onclick="promptChangeAdminPin()" class="text-sky-400 hover:underline">PIN módosítása</button>
-                                    <span>•</span>
-                                    <button onclick="seedSampleMatches()" class="text-emerald-400 hover:underline font-semibold">1. forduló meccseinek betöltése (64 meccs)</button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Card 2: Add New Match -->
-                        <div class="bg-ally-900 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4">
-                            <h3 class="text-lg font-display uppercase tracking-wide text-white flex items-center gap-2 border-b border-slate-800 pb-3">
-                                <i class="fa-solid fa-plus-circle text-emerald-400"></i>
-                                <span>Új Mérkőzés Kiírása</span>
-                            </h3>
-
-                            <form id="add-match-form" onsubmit="handleAddMatch(event)" class="space-y-3">
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                    <div>
-                                        <label class="block text-xs text-slate-400 mb-1">Forduló / Szakasz *</label>
-                                        <select id="new-match-round" class="w-full bg-ally-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-emerald-500">
-                                            <option value="1. forduló">1. forduló (Best of 5)</option>
-                                            <option value="2. forduló">2. forduló (Best of 5)</option>
-                                            <option value="3. forduló">3. forduló (Best of 7)</option>
-                                            <option value="Nyolcaddöntő">Nyolcaddöntő (Best of 7)</option>
-                                            <option value="Negyeddöntő">Negyeddöntő (Best of 9)</option>
-                                            <option value="Elődöntő">Elődöntő (Best of 11)</option>
-                                            <option value="Döntő">Döntő (Best of 13)</option>
-                                        </select>
-                                    </div>
-                                    <div>
-                                        <label class="block text-xs text-slate-400 mb-1">Nyert szettek száma (Sets to win) *</label>
-                                        <select id="new-match-sets" class="w-full bg-ally-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-emerald-500">
-                                            <option value="3">3 nyert szettig (Best of 5)</option>
-                                            <option value="4">4 nyert szettig (Best of 7)</option>
-                                            <option value="5">5 nyert szettig (Best of 9)</option>
-                                            <option value="6">6 nyert szettig (Best of 11)</option>
-                                            <option value="7">7 nyert szettig (Best of 13)</option>
-                                        </select>
-                                    </div>
-                                </div>
-
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                    <div>
-                                        <label class="block text-xs text-slate-400 mb-1">1. Játékos (Hazai) *</label>
-                                        <input type="text" id="new-match-p1" required placeholder="Pl. Luke Humphries" class="w-full bg-ally-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-emerald-500">
-                                    </div>
-                                    <div>
-                                        <label class="block text-xs text-slate-400 mb-1">2. Játékos (Vendég) *</label>
-                                        <input type="text" id="new-match-p2" required placeholder="Pl. Owen Bates" class="w-full bg-ally-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-emerald-500">
-                                    </div>
-                                </div>
-
-                                <div>
-                                    <label class="block text-xs text-slate-400 mb-1">Kezdés időpontja *</label>
-                                    <input type="datetime-local" id="new-match-time" required class="w-full bg-ally-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-emerald-500">
-                                </div>
-
-                                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-4 rounded-xl shadow-lg transition flex items-center justify-center gap-2 text-sm mt-2">
-                                    <i class="fa-solid fa-plus"></i>
-                                    <span>Mérkőzés hozzáadása</span>
-                                </button>
-                            </form>
-                        </div>
-                    </div>
-
-                    <!-- Admin Match Management Table -->
-                    <div class="bg-ally-900 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
-                            <div>
-                                <h3 class="text-lg font-display uppercase tracking-wide text-white flex items-center gap-2">
-                                    <i class="fa-solid fa-list-check text-sky-400"></i>
-                                    <span>Mérkőzések Kezelése & Eredmények Rögzítése</span>
-                                </h3>
-                                <p class="text-xs text-slate-400">Az eredmény rögzítésekor a mérkőzés lezárul és a pontok azonnal frissülnek a tabellán.</p>
-                            </div>
-                        </div>
-
-                        <div id="admin-matches-list" class="space-y-3">
-                            <!-- Admin match rows injected dynamically -->
-                        </div>
-                    </div>
-
-                    <!-- Admin Users Management -->
-                    <div class="bg-ally-900 border border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4">
-                        <h3 class="text-lg font-display uppercase tracking-wide text-white flex items-center gap-2 border-b border-slate-800 pb-3">
-                            <i class="fa-solid fa-users-gear text-purple-400"></i>
-                            <span>Regisztrált Játékosok & Jogosultságok</span>
-                        </h3>
-                        <div id="admin-users-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                            <!-- Users injected dynamically -->
-                        </div>
-                    </div>
-
-                </div>
-            </section>
-
-        </div>
-    </main>
-
-    <!-- Footer -->
-    <footer class="border-t border-slate-800/80 bg-ally-950 py-5 mt-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-            <div class="flex items-center gap-2">
-                <i class="fa-solid fa-bullseye text-emerald-500"></i>
-                <span>PDC Darts Világbajnokság Közösségi Tippjáték</span>
-            </div>
-            <div>
-                <span>Telitalálat: 3 pont • Győztes: 1 pont • Végső győztes: +20 pont</span>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Firebase & Application Logic -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { 
-            getAuth, 
-            signInAnonymously, 
-            signInWithCustomToken, 
-            onAuthStateChanged,
-            signOut
-        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { 
-            getFirestore, 
-            doc, 
-            getDoc, 
-            setDoc, 
-            updateDoc, 
-            deleteDoc, 
-            onSnapshot, 
-            collection, 
-            addDoc,
-            getDocs
-        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-        // =========================================================================
-        // 0. GLOBAL UI HELPERS (Toast, Modal, Date Formatter, HTML Escape)
-        // =========================================================================
-        window.escapeHtml = function(str) {
-            return String(str ?? "")
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;")
-                .replace(/'/g, "&#39;");
-        };
-        const escapeHtml = (...args) => window.escapeHtml(...args);
-
-        window.showToast = function(message, type = "info") {
-            const container = document.getElementById("toast-container");
-            if (!container) {
-                console[type === "error" ? "error" : "log"](`[Toast:${type}]`, message);
-                return;
-            }
-            const styles = {
-                success: "bg-emerald-950/95 border-emerald-500/60 text-emerald-200",
-                error: "bg-red-950/95 border-red-500/60 text-red-200",
-                info: "bg-ally-900/95 border-slate-700 text-slate-200"
-            };
-            const icons = {
-                success: "fa-circle-check text-emerald-400",
-                error: "fa-circle-exclamation text-red-400",
-                info: "fa-circle-info text-sky-400"
-            };
-            const el = document.createElement("div");
-            el.className = `pointer-events-auto border ${styles[type] || styles.info} rounded-xl px-4 py-3 shadow-2xl backdrop-blur-md flex items-start gap-2.5 text-xs sm:text-sm transition-all duration-300`;
-            el.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} mt-0.5 flex-shrink-0"></i><span class="flex-1">${escapeHtml(message)}</span>`;
-            container.appendChild(el);
-            setTimeout(() => {
-                el.style.opacity = "0";
-                el.style.transform = "translateY(8px)";
-                setTimeout(() => el.remove(), 300);
-            }, 4200);
-        };
-        const showToast = (...args) => window.showToast(...args);
-
-        window.openModal = function(titleHtml, bodyHtml, footerHtml = "") {
-            const modal = document.getElementById("custom-modal");
-            document.getElementById("modal-title").innerHTML = titleHtml || "";
-            document.getElementById("modal-body").innerHTML = bodyHtml || "";
-            document.getElementById("modal-footer").innerHTML = footerHtml || `<button onclick="closeModal()" class="bg-slate-800 hover:bg-slate-700 text-white px-4 py-2 rounded-xl text-sm">Bezárás</button>`;
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
-        };
-
-        window.closeModal = function() {
-            const modal = document.getElementById("custom-modal");
-            modal.classList.add("hidden");
-            modal.classList.remove("flex");
-        };
-
-        function formatMatchDate(isoStr) {
-            if (!isoStr) return "Időpont egyeztetés alatt";
-            const d = new Date(isoStr);
-            if (isNaN(d.getTime())) return escapeHtml(isoStr);
-            return d.toLocaleString("hu-HU", {
-                year: "numeric",
-                month: "short",
-                day: "numeric",
-                hour: "2-digit",
-                minute: "2-digit"
-            });
-        }
-
-        // =========================================================================
-        // 1. FIREBASE KONFIGURÁCIÓ
-        // =========================================================================
-        const MANUAL_FIREBASE_CONFIG = {
-            apiKey: "AIzaSyApPGYjjbNpUX4HLaLPO9JomlozpTIduf0",
-            authDomain: "dartsvb-5bb54.firebaseapp.com",
-            projectId: "dartsvb-5bb54",
-            storageBucket: "dartsvb-5bb54.firebasestorage.app",
-            messagingSenderId: "156799410582",
-            appId: "1:156799410582:web:10b1864e459f7a1f3abdb7",
-            measurementId: "G-QX8X370EK3"
-        };
-
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'pdc-darts-vb-tippjatek';
-        
-        function resolveFirebaseConfig() {
-            if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-                try {
-                    const parsed = JSON.parse(__firebase_config);
-                    if (parsed && parsed.apiKey) return parsed;
-                } catch (e) {}
-            }
-            if (MANUAL_FIREBASE_CONFIG && MANUAL_FIREBASE_CONFIG.apiKey && MANUAL_FIREBASE_CONFIG.apiKey.trim() !== "") {
-                return MANUAL_FIREBASE_CONFIG;
-            }
-            try {
-                const savedLocal = localStorage.getItem('darts_vb_firebase_config');
-                if (savedLocal) {
-                    const parsedLocal = JSON.parse(savedLocal);
-                    if (parsedLocal && parsedLocal.apiKey) return parsedLocal;
-                }
-            } catch (e) {}
-            return null;
-        }
-
-        const firebaseConfig = resolveFirebaseConfig();
-
-        window.parseFirebaseSnippet = function(rawText) {
-            if (!rawText || !rawText.trim()) return null;
-            let text = rawText.trim();
-            const firstBrace = text.indexOf('{');
-            const lastBrace = text.lastIndexOf('}');
-            if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
-                text = text.slice(firstBrace, lastBrace + 1);
-            }
-            try {
-                return JSON.parse(text);
-            } catch (e) {
-                try {
-                    const jsonified = text
-                        .replace(/\/\/.*$/gm, '')
-                        .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
-                        .replace(/'/g, '"')
-                        .replace(/,\s*}/g, '}');
-                    return JSON.parse(jsonified);
-                } catch (e2) {
-                    return null;
-                }
-            }
-        };
-
-        window.saveLocalFirebaseConfig = function() {
-            const raw = document.getElementById('setup-firebase-textarea').value;
-            const parsed = window.parseFirebaseSnippet(raw);
-            if (!parsed || !parsed.apiKey || !parsed.projectId) {
-                showToast("Érvénytelen konfiguráció! Ellenőrizd, hogy tartalmazza-e az apiKey és projectId mezőket.", "error");
-                return;
-            }
-            localStorage.setItem('darts_vb_firebase_config', JSON.stringify(parsed));
-            showToast("Konfiguráció elmentve! Oldal újratöltése...", "success");
-            setTimeout(() => window.location.reload(), 800);
-        };
-
-        window.clearLocalFirebaseConfig = function() {
-            localStorage.removeItem('darts_vb_firebase_config');
-            showToast("Helyi konfiguráció törölve.", "info");
-            setTimeout(() => window.location.reload(), 600);
-        };
-
-        window.copyGeneratedIndexSnippet = function() {
-            const raw = document.getElementById('setup-firebase-textarea')?.value || JSON.stringify(firebaseConfig || MANUAL_FIREBASE_CONFIG, null, 4);
-            const parsed = window.parseFirebaseSnippet(raw) || firebaseConfig || MANUAL_FIREBASE_CONFIG;
-            const codeBlock = `const MANUAL_FIREBASE_CONFIG = ${JSON.stringify(parsed, null, 12)};`;
-            
-            const tempArea = document.createElement('textarea');
-            tempArea.value = codeBlock;
-            document.body.appendChild(tempArea);
-            tempArea.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempArea);
-            showToast("Kódrészlet vágólapra másolva! Illeszd be az index.html fájlba.", "success");
-        };
-
-        window.openFirebaseConfigModal = function() {
-            const currentJson = firebaseConfig ? JSON.stringify(firebaseConfig, null, 2) : '';
-            openModal(
-                `<i class="fa-solid fa-database text-amber-400"></i> Firebase Adatbázis Beállítás`,
-                `<div class="space-y-3 text-xs sm:text-sm">
-                    <p class="text-slate-300">A közösségi tippjáték működéséhez egy ingyenes Google Firebase projektre van szükség. Másold be ide a Firebase Console-ból kapott <code class="text-amber-400">firebaseConfig</code> objektumot:</p>
-                    <textarea id="setup-firebase-textarea" rows="7" placeholder='const firebaseConfig = {\n  apiKey: "AIzaSy...",\n  authDomain: "projekt.firebaseapp.com",\n  projectId: "projekt-id",\n  ...\n};' class="w-full bg-ally-950 border border-slate-700 focus:border-emerald-500 rounded-xl p-3 font-mono text-xs text-emerald-300 outline-none">${escapeHtml(currentJson)}</textarea>
-                </div>`,
-                `<div class="flex flex-wrap justify-between w-full gap-2">
-                    <button onclick="copyGeneratedIndexSnippet()" class="bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/30 px-3 py-2 rounded-xl text-xs font-semibold transition">
-                        <i class="fa-solid fa-copy mr-1"></i>Kód másolása index.html-hez
-                    </button>
-                    <div class="flex gap-2">
-                        ${localStorage.getItem('darts_vb_firebase_config') ? `<button onclick="clearLocalFirebaseConfig()" class="bg-red-950/60 hover:bg-red-900/60 text-red-300 px-3 py-2 rounded-xl text-xs">Törlés</button>` : ''}
-                        <button onclick="saveLocalFirebaseConfig()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm">Mentés & Csatlakozás</button>
-                    </div>
-                </div>`
-            );
-        };
-
-        if (!firebaseConfig) {
-            document.getElementById('user-header-area').innerHTML = `
-                <span class="text-xs text-amber-400 bg-amber-500/10 border border-amber-500/30 px-3 py-1.5 rounded-full">
-                    <i class="fa-solid fa-wrench mr-1.5"></i>Beállításra vár
-                </span>
-            `;
-            throw new Error("Waiting for Firebase configuration");
-        }
-
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
-
-        // Application State
-        let currentUser = null;
-        let currentUserProfile = null;
-        let allUsers = {};
-        let allMatches = {};
-        let allPredictions = {};
-        let tournamentSettings = {
-            officialWinner: "",
-            winnerBettingLocked: false,
-            showOpenPredictions: false,
-            adminPin: "180180"
-        };
-        let activeTab = 'predictions';
-        window.unsubscribers = [];
-
-        const getPublicCol = (colName) =>
-            collection(db, "artifacts", appId, "public", "data", colName);
-
-        const getPublicDoc = (colName, docId) =>
-            doc(db, "artifacts", appId, "public", "data", colName, docId);
-
-        // =========================================================================
-        // 2. AUTHENTICATION FLOW
-        // =========================================================================
-        async function initAuth() {
-            try {
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else if (!auth.currentUser) {
-                    document.getElementById('app-loader').classList.add('hidden');
-                    document.getElementById('auth-view').classList.remove('hidden');
-                    updateHeaderGuest();
-                }
-            } catch (err) {
-                console.error("Auth init error:", err);
-                document.getElementById('app-loader').classList.add('hidden');
-                document.getElementById('auth-view').classList.remove('hidden');
-                updateHeaderGuest();
-            }
-        }
-
-        onAuthStateChanged(auth, async (user) => {
-            currentUser = user;
-            if (user) {
-                await handleUserSignedIn(user);
-            } else {
-                cleanupListeners();
-                document.getElementById('app-loader').classList.add('hidden');
-                document.getElementById('dashboard-view').classList.add('hidden');
-                document.getElementById('auth-view').classList.remove('hidden');
-                updateHeaderGuest();
-            }
-        });
-
-        async function handleUserSignedIn(user) {
-            try {
-                const linkedProfileUid = localStorage.getItem('darts_vb_profile_uid') || user.uid;
-                const userDocRef = getPublicDoc('users', linkedProfileUid);
-                const userSnap = await getDoc(userDocRef);
-
-                if (userSnap.exists()) {
-                    currentUserProfile = userSnap.data();
-                    currentUser = { ...user, uid: linkedProfileUid };
-                    await ensureTournamentSeeded();
-                    startRealtimeSync();
-                } else {
-                    const pendingName = sessionStorage.getItem('pending_darts_name');
-                    const pendingPin = sessionStorage.getItem('pending_darts_pin') || '';
-
-                    if (pendingName) {
-                        sessionStorage.removeItem('pending_darts_name');
-                        sessionStorage.removeItem('pending_darts_pin');
-                        await handleProfileClaimOrCreate(user, pendingName, pendingPin);
-                        await ensureTournamentSeeded();
-                        startRealtimeSync();
-                    } else {
-                        document.getElementById('app-loader').classList.add('hidden');
-                        document.getElementById('dashboard-view').classList.add('hidden');
-                        document.getElementById('auth-view').classList.remove('hidden');
-                        updateHeaderGuest();
-                    }
-                }
-            } catch (err) {
-                console.error("Error loading user profile:", err);
-                showToast("Hiba történt az adatbázis elérésekor. Ellenőrizd a Firestore szabályokat!", "error");
-                document.getElementById('app-loader').classList.add('hidden');
-                document.getElementById('auth-view').classList.remove('hidden');
-            }
-        }
-
-        async function ensureTournamentSeeded() {
-            try {
-                const settingsRef = getPublicDoc('settings', 'tournament');
-                const settingsSnap = await getDoc(settingsRef);
-                if (!settingsSnap.exists()) {
-                    await setDoc(settingsRef, {
-                        officialWinner: "",
-                        winnerBettingLocked: false,
-                        showOpenPredictions: false,
-                        adminPin: "180180",
-                        seeded: true
-                    });
-                }
-                const matchesSnap = await getDocs(getPublicCol('matches'));
-                if (matchesSnap.empty) {
-                    await seedInitialMatchesInternal();
-                }
-            } catch (err) {
-                console.error("Seed check error:", err);
-            }
-        }
-
-        async function handleProfileClaimOrCreate(authUser, displayName, userPin) {
-            const cleanName = displayName.trim();
-            const cleanPin = (userPin || '').trim();
-            const usersSnap = await getDocs(getPublicCol('users'));
-            
-            let existingUser = null;
-            usersSnap.forEach(d => {
-                const data = d.data();
-                if ((data.displayName || '').trim().toLowerCase() === cleanName.toLowerCase()) {
-                    existingUser = data;
-                }
-            });
-
-            if (existingUser) {
-                if (existingUser.userPin && existingUser.userPin !== cleanPin) {
-                    throw new Error("Ez a játékosnév már foglalt és PIN kóddal védett! Add meg a hozzá tartozó PIN kódot a belépéshez, vagy válassz másik nevet.");
-                }
-                localStorage.setItem('darts_vb_profile_uid', existingUser.uid);
-                currentUserProfile = existingUser;
-                currentUser = { ...authUser, uid: existingUser.uid };
-                showToast(`Üdv újra, ${existingUser.displayName}!`, "success");
-                return;
-            }
-
-            const isFirstUser = usersSnap.empty;
-            const newProfile = {
-                uid: authUser.uid,
-                displayName: cleanName,
-                userPin: cleanPin,
-                isAdmin: isFirstUser,
-                tournamentWinnerPick: '',
-                createdAt: new Date().toISOString()
-            };
-
-            await setDoc(getPublicDoc('users', authUser.uid), newProfile);
-            localStorage.setItem('darts_vb_profile_uid', authUser.uid);
-            currentUserProfile = newProfile;
-            currentUser = { ...authUser, uid: authUser.uid };
-
-            if (isFirstUser) {
-                showToast("Üdvözlünk! Első belépőként automatikusan Admin jogosultságot kaptál.", "info");
-            } else {
-                showToast(`Sikeres belépés, ${newProfile.displayName}!`, "success");
-            }
-        }
-
-        document.getElementById('quick-join-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const nameInput = document.getElementById('join-display-name');
-            const pinInput = document.getElementById('join-user-pin');
-            const name = nameInput.value.trim();
-            const pin = pinInput ? pinInput.value.trim() : '';
-            if (!name) return;
-
-            try {
-                if (auth.currentUser) {
-                    await handleProfileClaimOrCreate(auth.currentUser, name, pin);
-                    await ensureTournamentSeeded();
-                    startRealtimeSync();
-                } else {
-                    sessionStorage.setItem('pending_darts_name', name);
-                    sessionStorage.setItem('pending_darts_pin', pin);
-                    await signInAnonymously(auth);
-                }
-            } catch (err) {
-                console.error("Quick join error:", err);
-                showToast(err.message || "Nem sikerült a belépés.", "error");
-            }
-        });
-
-        window.handleLogout = async function() {
-            try {
-                localStorage.removeItem('darts_vb_profile_uid');
-                await signOut(auth);
-                currentUserProfile = null;
-                showToast("Kijelentkeztél.", "info");
-            } catch (err) {
-                console.error("Logout error:", err);
-            }
-        };
-
-        function updateHeaderGuest() {
-            document.getElementById('user-header-area').innerHTML = `
-                <span class="text-xs text-slate-400 bg-ally-950 border border-slate-800 px-3 py-1.5 rounded-full">
-                    <i class="fa-solid fa-user-lock mr-1.5 text-slate-500"></i>Nincs belépve
-                </span>
-            `;
-        }
-
-        function updateHeaderUser() {
-            if (!currentUserProfile) return;
-            const initials = currentUserProfile.displayName.substring(0, 2).toUpperCase();
-            const adminBadge = currentUserProfile.isAdmin 
-                ? `<span class="px-1.5 py-0.5 text-[10px] font-bold uppercase bg-red-500/20 text-red-400 border border-red-500/30 rounded">Admin</span>` 
-                : '';
-
-            document.getElementById('user-header-area').innerHTML = `
-                <div class="flex items-center gap-2.5 bg-ally-950 border border-slate-800 rounded-xl py-1.5 px-2.5 sm:px-3">
-                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center font-display font-bold text-white text-sm shadow">
-                        ${escapeHtml(initials)}
-                    </div>
-                    <div class="hidden sm:block text-left">
-                        <div class="flex items-center gap-1.5">
-                            <span class="text-xs font-bold text-white leading-tight">${escapeHtml(currentUserProfile.displayName)}</span>
-                            ${adminBadge}
-                        </div>
-                        <button onclick="promptEditProfileName()" class="text-[11px] text-slate-400 hover:text-emerald-400 transition">Név szerkesztése</button>
-                    </div>
-                    <button onclick="handleLogout()" title="Kijelentkezés" class="ml-1 text-slate-400 hover:text-red-400 p-1.5 rounded-lg transition">
-                        <i class="fa-solid fa-right-from-bracket"></i>
-                    </button>
-                </div>
-            `;
-        }
-
-        window.promptEditProfileName = function() {
-            openModal(
-                `<i class="fa-solid fa-user-pen text-emerald-400"></i> Játékosnév módosítása`,
-                `<div class="space-y-3">
-                    <p class="text-xs text-slate-400">Add meg az új megjelenítendő nevet a tabellán:</p>
-                    <input type="text" id="edit-name-input" value="${escapeHtml(currentUserProfile.displayName)}" maxlength="28" class="w-full bg-ally-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white text-sm outline-none focus:border-emerald-500">
-                </div>`,
-                `<button onclick="closeModal()" class="bg-slate-800 hover:bg-slate-700 text-white px-4 py-2 rounded-xl text-sm">Mégse</button>
-                 <button onclick="saveEditedProfileName()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2 rounded-xl text-sm">Mentés</button>`
-            );
-        };
-
-        window.saveEditedProfileName = async function() {
-            const newName = document.getElementById('edit-name-input').value.trim();
-            if (!newName || !currentUser) return;
-            try {
-                await updateDoc(getPublicDoc('users', currentUser.uid), { displayName: newName });
-                closeModal();
-                showToast("Név sikeresen frissítve!", "success");
-            } catch (err) {
-                showToast("Hiba a mentés során.", "error");
-            }
-        };
-
-        // =========================================================================
-        // 3. REAL-TIME FIRESTORE SYNCHRONIZATION
-        // =========================================================================
-        function cleanupListeners() {
-            if (Array.isArray(window.unsubscribers)) {
-                window.unsubscribers.forEach(unsub => {
-                    if (typeof unsub === "function") {
-                        try { unsub(); } catch (e) {}
-                    }
-                });
-            }
-            window.unsubscribers = [];
-        }
-
-        function startRealtimeSync() {
-            cleanupListeners();
-
-            document.getElementById('app-loader')?.classList.add('hidden');
-            document.getElementById('auth-view')?.classList.add('hidden');
-            document.getElementById('dashboard-view')?.classList.remove('hidden');
-            updateHeaderUser();
-
-            // Listener 1: Tournament Settings
-            const unsubSettings = onSnapshot(getPublicDoc('settings', 'tournament'), (docSnap) => {
-                if (docSnap.exists()) {
-                    tournamentSettings = { ...tournamentSettings, ...docSnap.data() };
-                }
-                renderAll();
-            }, (err) => console.error("Settings snapshot error:", err));
-
-            // Listener 2: All Users
-            const unsubUsers = onSnapshot(getPublicCol('users'), (snapshot) => {
-                const updatedUsers = {};
-                snapshot.forEach(doc => {
-                    updatedUsers[doc.id] = doc.data();
-                });
-                allUsers = updatedUsers;
-                const activeUid = currentUser?.uid;
-                if (activeUid && allUsers[activeUid]) {
-                    currentUserProfile = allUsers[activeUid];
-                    updateHeaderUser();
-                }
-                renderAll();
-            }, (err) => console.error("Users snapshot error:", err));
-
-            // Listener 3: All Matches
-            const unsubMatches = onSnapshot(getPublicCol('matches'), (snapshot) => {
-                const updatedMatches = {};
-                snapshot.forEach(doc => {
-                    updatedMatches[doc.id] = { id: doc.id, ...doc.data() };
-                });
-                allMatches = updatedMatches;
-                renderAll();
-            }, (err) => console.error("Matches snapshot error:", err));
-
-            // Listener 4: All Predictions
-            const unsubPredictions = onSnapshot(getPublicCol('predictions'), (snapshot) => {
-                const updatedPreds = {};
-                snapshot.forEach(doc => {
-                    updatedPreds[doc.id] = doc.data();
-                });
-                allPredictions = updatedPreds;
-                renderAll();
-            }, (err) => console.error("Predictions snapshot error:", err));
-
-            window.unsubscribers.push(unsubSettings, unsubUsers, unsubMatches, unsubPredictions);
-        }
-
-        // =========================================================================
-        // 4. SCORING ENGINE
-        // =========================================================================
-        function calculateMatchPoints(pred, match) {
-            if (!pred || !match || match.status !== 'CLOSED' || match.score1 === null || match.score2 === null) {
-                return null;
-            }
-            const p1 = Number(pred.score1);
-            const p2 = Number(pred.score2);
-            const m1 = Number(match.score1);
-            const m2 = Number(match.score2);
-
-            if (isNaN(p1) || isNaN(p2)) return 0;
-
-            if (p1 === m1 && p2 === m2) {
-                return 3;
-            }
-
-            const predWinner = p1 > p2 ? 1 : (p2 > p1 ? 2 : 0);
-            const actualWinner = m1 > m2 ? 1 : (m2 > m1 ? 2 : 0);
-
-            if (predWinner !== 0 && predWinner === actualWinner) {
-                return 1;
-            }
-
-            return 0;
-        }
-
-        function computeStandings() {
-            const officialWinnerNorm = (tournamentSettings.officialWinner || '').trim().toLowerCase();
-            const standings = Object.values(allUsers).map(user => {
-                let exactCount = 0;
-                let winnerCount = 0;
-                let matchPoints = 0;
-
-                Object.values(allMatches).forEach(match => {
-                    if (match.status === 'CLOSED') {
-                        const pred = allPredictions[`${user.uid}_${match.id}`];
-                        const pts = calculateMatchPoints(pred, match);
-                        if (pts === 3) {
-                            exactCount++;
-                            matchPoints += 3;
-                        } else if (pts === 1) {
-                            winnerCount++;
-                            matchPoints += 1;
-                        }
-                    }
-                });
-
-                const userPickNorm = (user.tournamentWinnerPick || '').trim().toLowerCase();
-                const hasWinnerBonus = officialWinnerNorm !== '' && userPickNorm !== '' && officialWinnerNorm === userPickNorm;
-                const bonusPoints = hasWinnerBonus ? 20 : 0;
-                const totalPoints = matchPoints + bonusPoints;
-
-                return {
-                    uid: user.uid,
-                    displayName: user.displayName || 'Ismeretlen játékos',
-                    isAdmin: !!user.isAdmin,
-                    tournamentWinnerPick: user.tournamentWinnerPick || '',
-                    exactCount,
-                    winnerCount,
-                    bonusPoints,
-                    totalPoints
-                };
-            });
-
-            standings.sort((a, b) => {
-                if (b.totalPoints !== a.totalPoints) return b.totalPoints - a.totalPoints;
-                if (b.exactCount !== a.exactCount) return b.exactCount - a.exactCount;
-                if (b.winnerCount !== a.winnerCount) return b.winnerCount - a.winnerCount;
-                return a.displayName.localeCompare(b.displayName, 'hu');
-            });
-
-            let currentRank = 1;
-            standings.forEach((row, index) => {
-                if (index > 0) {
-                    const prev = standings[index - 1];
-                    if (row.totalPoints < prev.totalPoints || row.exactCount < prev.exactCount || row.winnerCount < prev.winnerCount) {
-                        currentRank = index + 1;
-                    }
-                }
-                row.rank = currentRank;
-            });
-
-            return standings;
-        }
-
-        // =========================================================================
-        // 5. RENDERING & LOCKED PREDICTION LOGIC
-        // =========================================================================
-        function renderAll() {
-            if (!currentUserProfile) return;
-            const standings = computeStandings();
-            renderMyQuickStats(standings);
-            renderTournamentWinnerCard();
-            renderMatches();
-            renderLeaderboard(standings);
-            renderAdminPanel();
-        }
-
-        function renderMyQuickStats(standings) {
-            const me = standings.find(s => s.uid === currentUser?.uid);
-            document.getElementById('stat-my-rank').textContent = me ? `${me.rank}.` : '-';
-            document.getElementById('stat-my-exact').textContent = me ? me.exactCount : '0';
-            document.getElementById('stat-my-points').textContent = me ? me.totalPoints : '0';
-            document.getElementById('players-count-badge').textContent = standings.length;
-
-            const openCount = Object.values(allMatches).filter(m => m.status === 'OPEN').length;
-            document.getElementById('open-matches-badge').textContent = openCount;
-        }
-
-        function renderTournamentWinnerCard() {
-            const myPick = (currentUserProfile?.tournamentWinnerPick || '').trim();
-            const alreadyPicked = myPick.length > 0;
-            const isLocked = !!tournamentSettings.winnerBettingLocked || !!(tournamentSettings.officialWinner) || alreadyPicked;
-
-            const statusBadge = document.getElementById('winner-bet-status-badge');
-            const selectEl = document.getElementById('winner-select');
-            const customInput = document.getElementById('winner-custom-input');
-            const saveBtn = document.getElementById('save-winner-btn');
-            const currentPickLabel = document.getElementById('current-winner-pick-label');
-
-            currentPickLabel.textContent = myPick || 'Nincs még';
-
-            if (document.activeElement !== selectEl && document.activeElement !== customInput) {
-                if (myPick) {
-                    const optionExists = Array.from(selectEl.options).some(opt => opt.value === myPick);
-                    if (optionExists) {
-                        selectEl.value = myPick;
-                        document.getElementById('winner-custom-wrapper').classList.add('hidden');
-                    } else {
-                        selectEl.value = 'CUSTOM';
-                        document.getElementById('winner-custom-wrapper').classList.remove('hidden');
-                        customInput.value = myPick;
-                    }
-                }
-            }
-
-            if (isLocked) {
-                statusBadge.className = "px-2.5 py-0.5 text-xs font-semibold rounded-md bg-red-500/20 text-red-400 border border-red-500/30";
-                statusBadge.innerHTML = alreadyPicked
-                    ? `<i class="fa-solid fa-lock mr-1"></i>Tipp Rögzítve (Nem módosítható)`
-                    : `<i class="fa-solid fa-lock mr-1"></i>Tippelés Lezárva`;
-                selectEl.disabled = true;
-                customInput.disabled = true;
-                saveBtn.disabled = true;
-                saveBtn.textContent = alreadyPicked ? 'Rögzítve' : 'Lezárva';
-                saveBtn.classList.add('opacity-50', 'cursor-not-allowed');
-            } else {
-                statusBadge.className = "px-2.5 py-0.5 text-xs font-semibold rounded-md bg-emerald-500/20 text-emerald-400 border border-emerald-500/30";
-                statusBadge.innerHTML = `<i class="fa-solid fa-lock-open mr-1"></i>Tippelés Nyitva`;
-                selectEl.disabled = false;
-                customInput.disabled = false;
-                saveBtn.disabled = false;
-                saveBtn.textContent = 'Tipp mentése';
-                saveBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-            }
-
-            const officialDisplay = document.getElementById('official-tournament-winner-display');
-            if (tournamentSettings.officialWinner) {
-                officialDisplay.classList.remove('hidden');
-                document.getElementById('official-winner-name').textContent = tournamentSettings.officialWinner;
-            } else {
-                officialDisplay.classList.add('hidden');
-            }
-        }
-
-        window.handleWinnerSelectChange = function() {
-            const val = document.getElementById('winner-select').value;
-            const wrapper = document.getElementById('winner-custom-wrapper');
-            if (val === 'CUSTOM') {
-                wrapper.classList.remove('hidden');
-                document.getElementById('winner-custom-input').focus();
-            } else {
-                wrapper.classList.add('hidden');
-            }
-        };
-
-        window.saveTournamentWinnerPick = async function() {
-            const existingPick = (currentUserProfile?.tournamentWinnerPick || '').trim();
-            if (existingPick) {
-                showToast("A végső győztes tipped már leadtad, utólag nem módosítható!", "error");
-                return;
-            }
-            if (!currentUser || tournamentSettings.winnerBettingLocked || tournamentSettings.officialWinner) {
-                showToast("A végső győztes tippelése már lezárult!", "error");
-                return;
-            }
-            const selectVal = document.getElementById('winner-select').value;
-            let finalPick = selectVal === 'CUSTOM' 
-                ? document.getElementById('winner-custom-input').value.trim() 
-                : selectVal;
-
-            if (!finalPick) {
-                showToast("Kérlek válassz vagy írj be egy játékost!", "error");
-                return;
-            }
-
-            try {
-                await updateDoc(getPublicDoc('users', currentUser.uid), {
-                    tournamentWinnerPick: finalPick
-                });
-                if (currentUserProfile) {
-                    currentUserProfile.tournamentWinnerPick = finalPick;
-                }
-                renderTournamentWinnerCard();
-                showToast(`VB győztes tipped véglegesítve: ${finalPick}`, "success");
-            } catch (err) {
-                console.error("Save winner pick error:", err);
-                showToast("Hiba történt a mentés során.", "error");
-            }
-        };
-
-        // Render Matches Grid
-        window.renderMatches = function() {
-            const container = document.getElementById('matches-container');
-            const filter = document.getElementById('round-filter').value;
-
-            let matchesList = Object.values(allMatches);
-            matchesList.sort((a, b) => new Date(a.startTime || 0) - new Date(b.startTime || 0));
-
-            if (filter === 'OPEN') {
-                matchesList = matchesList.filter(m => m.status === 'OPEN');
-            } else if (filter === 'CLOSED') {
-                matchesList = matchesList.filter(m => m.status === 'CLOSED');
-            }
-
-            if (matchesList.length === 0) {
-                container.innerHTML = `
-                    <div class="col-span-full bg-ally-900/60 border border-slate-800 rounded-2xl p-10 text-center">
-                        <i class="fa-solid fa-bullseye text-4xl text-slate-600 mb-3"></i>
-                        <h4 class="text-lg font-display uppercase text-slate-300">Nincs megjeleníthető mérkőzés</h4>
-                        <p class="text-xs text-slate-500 mt-1">Az admin hamarosan kiírja a következő forduló meccseit (vagy az Admin fülön betölthető az 1. forduló).</p>
-                    </div>
-                `;
-                return;
-            }
-
-            container.innerHTML = matchesList.map(match => {
-                const isClosed = match.status === 'CLOSED';
-                const setsToWin = Number(match.setsToWin) || 3;
-                const bestOf = setsToWin * 2 - 1;
-                const pred = allPredictions[`${currentUser.uid}_${match.id}`];
-                const hasTip = !!pred;
-                
-                const p1Val = pred && pred.score1 !== undefined ? pred.score1 : '';
-                const p2Val = pred && pred.score2 !== undefined ? pred.score2 : '';
-
-                let statusHeaderHtml = '';
-                let cardBorderClass = 'border-slate-800 hover:border-slate-700';
-
-                if (isClosed) {
-                    const pts = calculateMatchPoints(pred, match);
-                    if (pts === 3) {
-                        cardBorderClass = 'border-emerald-500/50 bg-gradient-to-b from-ally-900 to-emerald-950/20';
-                        statusHeaderHtml = `<span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40"><i class="fa-solid fa-bullseye mr-1"></i>+3 pont (Telitalálat!)</span>`;
-                    } else if (pts === 1) {
-                        cardBorderClass = 'border-sky-500/40 bg-gradient-to-b from-ally-900 to-sky-950/20';
-                        statusHeaderHtml = `<span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-sky-500/20 text-sky-400 border border-sky-500/40"><i class="fa-solid fa-check mr-1"></i>+1 pont (Győztes)</span>`;
-                    } else {
-                        statusHeaderHtml = `<span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-slate-800 text-slate-400 border border-slate-700">0 pont</span>`;
-                    }
-                } else {
-                    statusHeaderHtml = hasTip 
-                        ? `<span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"><i class="fa-solid fa-lock mr-1"></i>Tipp rögzítve (végleges)</span>`
-                        : `<span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">Tippelésre vár</span>`;
-                }
-
-                let bottomControlsHtml = '';
-                if (!isClosed) {
-                    bottomControlsHtml = `
-                        <div class="mt-4 pt-3.5 border-t border-slate-800/80 flex items-center justify-between gap-3">
-                            <div class="flex items-center gap-2">
-                                <span class="text-xs text-slate-400 font-medium">Tipped:</span>
-                                <input type="number" id="pred-p1-${match.id}" min="0" max="${setsToWin}" value="${p1Val}" placeholder="-" ${hasTip ? 'disabled' : ''}
-                                    class="w-12 h-10 bg-ally-950 border border-slate-700 focus:border-emerald-500 rounded-xl text-center font-display text-lg font-bold text-white outline-none ${hasTip ? 'opacity-60 cursor-not-allowed' : ''}">
-                                <span class="text-slate-500 font-bold">:</span>
-                                <input type="number" id="pred-p2-${match.id}" min="0" max="${setsToWin}" value="${p2Val}" placeholder="-" ${hasTip ? 'disabled' : ''}
-                                    class="w-12 h-10 bg-ally-950 border border-slate-700 focus:border-emerald-500 rounded-xl text-center font-display text-lg font-bold text-white outline-none ${hasTip ? 'opacity-60 cursor-not-allowed' : ''}">
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <button onclick="openMatchCommunityTips('${match.id}')" title="Közösség tippjei" class="p-2.5 bg-ally-950 hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-white rounded-xl transition text-xs">
-                                    <i class="fa-solid fa-users"></i>
-                                </button>
-                                <button onclick="saveMatchPrediction('${match.id}', ${setsToWin})" ${hasTip ? 'disabled' : ''} class="${hasTip ? 'bg-slate-800 text-slate-400 border border-slate-700 cursor-not-allowed opacity-75' : 'bg-emerald-600 hover:bg-emerald-500 text-white shadow'} font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition flex items-center gap-1.5">
-                                    <i class="fa-solid ${hasTip ? 'fa-lock' : 'fa-floppy-disk'}"></i>
-                                    <span>${hasTip ? 'Rögzítve' : 'Mentés'}</span>
-                                </button>
-                            </div>
-                        </div>
-                    `;
-                } else {
-                    const userTipText = pred ? `${pred.score1} - ${pred.score2}` : 'Nem tippeltél';
-                    bottomControlsHtml = `
-                        <div class="mt-4 pt-3.5 border-t border-slate-800/80 flex items-center justify-between gap-3 text-xs">
-                            <div class="flex items-center gap-3">
-                                <span class="text-slate-400">Tipped: <strong class="text-white text-sm font-display ml-1">${userTipText}</strong></span>
-                                <span class="text-slate-600">|</span>
-                                <span class="text-slate-400">Végeredmény: <strong class="text-amber-400 text-sm font-display ml-1">${match.score1} - ${match.score2}</strong></span>
-                            </div>
-                            <button onclick="openMatchCommunityTips('${match.id}')" class="text-sky-400 hover:text-sky-300 font-semibold flex items-center gap-1 bg-sky-500/10 px-2.5 py-1.5 rounded-lg border border-sky-500/20">
-                                <i class="fa-solid fa-users"></i>
-                                <span>Tippek</span>
-                            </button>
-                        </div>
-                    `;
-                }
-
-                return `
-                    <div class="bg-ally-900 border ${cardBorderClass} rounded-2xl p-4 sm:p-5 shadow-lg transition flex flex-col justify-between">
-                        <div>
-                            <!-- Match Meta Header -->
-                            <div class="flex items-center justify-between gap-2 mb-3">
-                                <div class="flex items-center gap-2 text-xs">
-                                    <span class="font-bold uppercase tracking-wider text-emerald-400">${escapeHtml(match.round)}</span>
-                                    <span class="text-slate-600">•</span>
-                                    <span class="text-slate-400">${setsToWin} nyert szettig (Bo${bestOf})</span>
-                                </div>
-                                ${statusHeaderHtml}
-                            </div>
-
-                            <!-- Players Faceoff -->
-                            <div class="flex items-center justify-between gap-3 py-2">
-                                <div class="flex-1 text-left">
-                                    <div class="font-display text-lg sm:text-xl font-bold text-white leading-tight ${isClosed && match.score1 > match.score2 ? 'text-amber-400' : ''}">
-                                        ${escapeHtml(match.player1)}
-                                        ${isClosed && match.score1 > match.score2 ? '<i class="fa-solid fa-trophy text-amber-400 text-xs ml-1"></i>' : ''}
-                                    </div>
-                                </div>
-
-                                <div class="px-3 py-1 rounded-lg bg-ally-950 border border-slate-800 text-center flex-shrink-0">
-                                    ${isClosed 
-                                        ? `<span class="font-display text-xl font-bold text-white">${match.score1} : ${match.score2}</span>`
-                                        : `<span class="text-xs font-bold uppercase text-slate-500">VS</span>`
-                                    }
-                                </div>
-
-                                <div class="flex-1 text-right">
-                                    <div class="font-display text-lg sm:text-xl font-bold text-white leading-tight ${isClosed && match.score2 > match.score1 ? 'text-amber-400' : ''}">
-                                        ${isClosed && match.score2 > match.score1 ? '<i class="fa-solid fa-trophy text-amber-400 text-xs mr-1"></i>' : ''}
-                                        ${escapeHtml(match.player2)}
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Time -->
-                            <div class="text-center text-[11px] text-slate-400 mt-1">
-                                <i class="fa-regular fa-clock mr-1"></i>${formatMatchDate(match.startTime)}
-                            </div>
-                        </div>
-
-                        ${bottomControlsHtml}
-                    </div>
-                `;
-            }).join('');
-        };
-
-        window.saveMatchPrediction = async function(matchId, setsToWin) {
-            const match = allMatches[matchId];
-            if (!match || match.status === 'CLOSED') {
-                showToast("Ez a mérkőzés már lezárult, nem módosítható a tipp!", "error");
-                return;
-            }
-
-            const predId = `${currentUser.uid}_${matchId}`;
-            if (allPredictions && allPredictions[predId]) {
-                showToast("Erre a mérkőzésre már leadtad a tipped, utólag nem módosítható!", "error");
-                return;
-            }
-
-            const s1Str = document.getElementById(`pred-p1-${matchId}`).value;
-            const s2Str = document.getElementById(`pred-p2-${matchId}`).value;
-
-            if (s1Str === '' || s2Str === '') {
-                showToast("Kérlek add meg mindkét játékos szettszámát!", "error");
-                return;
-            }
-
-            const s1 = parseInt(s1Str, 10);
-            const s2 = parseInt(s2Str, 10);
-
-            const validWin = (s1 === setsToWin && s2 >= 0 && s2 < setsToWin) || (s2 === setsToWin && s1 >= 0 && s1 < setsToWin);
-            if (!validWin) {
-                showToast(`Érvénytelen szett eredmény! Ennél a meccsnél az egyik játékosnak pontosan ${setsToWin} szettet kell nyernie (pl. ${setsToWin}-1 vagy 2-${setsToWin}).`, "error");
-                return;
-            }
-
-            try {
-                const predRef = getPublicDoc('predictions', predId);
-                const existingSnap = await getDoc(predRef);
-                if (existingSnap.exists()) {
-                    showToast("Erre a mérkőzésre már leadtad a tipped, utólag nem módosítható!", "error");
-                    return;
-                }
-
-                await setDoc(predRef, {
-                    uid: currentUser.uid,
-                    matchId: matchId,
-                    score1: s1,
-                    score2: s2,
-                    updatedAt: new Date().toISOString()
-                });
-                showToast(`Tipp véglegesítve: ${match.player1} ${s1} - ${s2} ${match.player2}`, "success");
-            } catch (err) {
-                console.error("Save prediction error:", err);
-                showToast("Hiba történt a tipp mentésekor.", "error");
-            }
-        };
-
-        // View all community predictions for a specific match
-        window.openMatchCommunityTips = function(matchId) {
-            const match = allMatches[matchId];
-            if (!match) return;
-
-            const isClosed = match.status === 'CLOSED';
-            const canSeeOpen = isClosed || tournamentSettings.showOpenPredictions || currentUserProfile?.isAdmin;
-
-            const usersList = Object.values(allUsers).sort((a, b) => (a.displayName || '').localeCompare(b.displayName || '', 'hu'));
-
-            let rowsHtml = usersList.map(u => {
-                const pred = allPredictions[`${u.uid}_${matchId}`];
-                const isMe = u.uid === currentUser?.uid;
-                let tipDisplay = '';
-                let ptsBadge = '';
-
-                if (!pred) {
-                    tipDisplay = `<span class="text-slate-500 italic">Nincs tipp</span>`;
-                } else if (!canSeeOpen && !isMe) {
-                    tipDisplay = `<span class="text-slate-400"><i class="fa-solid fa-eye-slash mr-1"></i>Rejtett (meccs lezárásáig)</span>`;
-                } else {
-                    tipDisplay = `<span class="font-display font-bold text-white text-base">${pred.score1} - ${pred.score2}</span>`;
-                    if (isClosed) {
-                        const pts = calculateMatchPoints(pred, match);
-                        if (pts === 3) ptsBadge = `<span class="px-2 py-0.5 text-[11px] font-bold bg-emerald-500/20 text-emerald-400 rounded-full">+3p</span>`;
-                        else if (pts === 1) ptsBadge = `<span class="px-2 py-0.5 text-[11px] font-bold bg-sky-500/20 text-sky-400 rounded-full">+1p</span>`;
-                        else ptsBadge = `<span class="px-2 py-0.5 text-[11px] bg-slate-800 text-slate-400 rounded-full">0p</span>`;
-                    }
-                }
-
-                return `
-                    <div class="flex items-center justify-between py-2.5 px-3 rounded-xl ${isMe ? 'bg-emerald-950/30 border border-emerald-500/30' : 'bg-ally-950/60'}">
-                        <span class="font-medium text-slate-200">${escapeHtml(u.displayName)} ${isMe ? '(Te)' : ''}</span>
-                        <div class="flex items-center gap-2">
-                            ${tipDisplay}
-                            ${ptsBadge}
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            openModal(
-                `<i class="fa-solid fa-users text-emerald-400"></i> ${escapeHtml(match.player1)} vs ${escapeHtml(match.player2)}`,
-                `<div class="space-y-2">
-                    <div class="text-xs text-slate-400 mb-3">
-                        ${isClosed ? `Végeredmény: <strong class="text-amber-400">${match.score1} - ${match.score2}</strong>` : 'A mérkőzés még folyamatban van vagy nem kezdődött el.'}
-                    </div>
-                    ${rowsHtml}
-                </div>`
-            );
-        };
-
-        // =========================================================================
-        // 6. LEADERBOARD
-        // =========================================================================
-        function renderLeaderboard(standings) {
-            const tbody = document.getElementById('leaderboard-tbody');
-            if (standings.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-500">Még nincsenek regisztrált játékosok.</td></tr>`;
-                return;
-            }
-
-            tbody.innerHTML = standings.map(row => {
-                const isMe = row.uid === currentUser?.uid;
-                let rankBadge = `<span class="font-display font-bold text-slate-400">${row.rank}.</span>`;
-                let rowBg = isMe ? 'bg-emerald-950/25 hover:bg-emerald-950/40' : 'hover:bg-ally-800/40';
-
-                if (row.rank === 1) {
-                    rankBadge = `<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-amber-500/20 border border-amber-400 text-amber-400 font-display font-bold shadow"><i class="fa-solid fa-crown text-xs"></i></span>`;
-                    if (!isMe) rowBg = 'bg-amber-950/15 hover:bg-amber-950/25';
-                } else if (row.rank === 2) {
-                    rankBadge = `<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-slate-300/20 border border-slate-300 text-slate-200 font-display font-bold">2</span>`;
-                } else if (row.rank === 3) {
-                    rankBadge = `<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-amber-700/30 border border-amber-600 text-amber-500 font-display font-bold">3</span>`;
-                }
-
-                const canSeeWinnerPick = isMe || tournamentSettings.winnerBettingLocked || !!tournamentSettings.officialWinner || tournamentSettings.showOpenPredictions || currentUserProfile?.isAdmin;
-                let winnerPickHtml = `<span class="text-slate-500 italic text-xs">Nincs tipp</span>`;
-                if (row.tournamentWinnerPick) {
-                    winnerPickHtml = canSeeWinnerPick 
-                        ? `<span class="text-slate-200 font-medium text-xs sm:text-sm">${escapeHtml(row.tournamentWinnerPick)}</span>`
-                        : `<span class="text-slate-500 text-xs"><i class="fa-solid fa-lock mr-1"></i>Leadva</span>`;
-                }
-
-                return `
-                    <tr onclick="openUserHistoryModal('${row.uid}')" class="${rowBg} cursor-pointer transition">
-                        <td class="py-3.5 px-4 text-center">${rankBadge}</td>
-                        <td class="py-3.5 px-4">
-                            <div class="flex items-center gap-2">
-                                <span class="font-bold text-white">${escapeHtml(row.displayName)}</span>
-                                ${isMe ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-semibold">Te</span>' : ''}
-                            </div>
-                        </td>
-                        <td class="py-3.5 px-4">${winnerPickHtml}</td>
-                        <td class="py-3.5 px-4 text-center">
-                            <span class="inline-block px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 font-bold text-xs">${row.exactCount}</span>
-                        </td>
-                        <td class="py-3.5 px-4 text-center">
-                            <span class="inline-block px-2 py-0.5 rounded-md bg-sky-500/10 text-sky-400 font-bold text-xs">${row.winnerCount}</span>
-                        </td>
-                        <td class="py-3.5 px-4 text-center">
-                            ${row.bonusPoints > 0 
-                                ? `<span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/40 font-bold text-xs">+20</span>` 
-                                : `<span class="text-slate-600 text-xs">0</span>`}
-                        </td>
-                        <td class="py-3.5 px-4 text-right">
-                            <span class="font-display text-lg sm:text-xl font-bold text-amber-400">${row.totalPoints}</span>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        window.openUserHistoryModal = function(targetUid) {
-            const targetUser = allUsers[targetUid];
-            if (!targetUser) return;
-
-            const isMe = targetUid === currentUser?.uid;
-            const matchesList = Object.values(allMatches).sort((a, b) => new Date(a.startTime || 0) - new Date(b.startTime || 0));
-
-            const itemsHtml = matchesList.map(m => {
-                const isClosed = m.status === 'CLOSED';
-                const canSee = isClosed || isMe || tournamentSettings.showOpenPredictions || currentUserProfile?.isAdmin;
-                const pred = allPredictions[`${targetUid}_${m.id}`];
-
-                let tipStr = '<span class="text-slate-500">Nem tippelt</span>';
-                let badge = '';
-
-                if (pred) {
-                    if (!canSee) {
-                        tipStr = '<span class="text-slate-500"><i class="fa-solid fa-eye-slash mr-1"></i>Rejtett (nyitott meccs)</span>';
-                    } else {
-                        tipStr = `<strong class="text-white font-display">${pred.score1} - ${pred.score2}</strong>`;
-                        if (isClosed) {
-                            const pts = calculateMatchPoints(pred, m);
-                            if (pts === 3) badge = `<span class="px-2 py-0.5 text-[11px] font-bold bg-emerald-500/20 text-emerald-400 rounded">+3p</span>`;
-                            else if (pts === 1) badge = `<span class="px-2 py-0.5 text-[11px] font-bold bg-sky-500/20 text-sky-400 rounded">+1p</span>`;
-                            else badge = `<span class="px-2 py-0.5 text-[11px] bg-slate-800 text-slate-400 rounded">0p</span>`;
-                        }
-                    }
-                }
-
-                return `
-                    <div class="bg-ally-950 border border-slate-800/80 rounded-xl p-3 flex items-center justify-between gap-2">
-                        <div>
-                            <div class="text-[10px] uppercase text-emerald-400 font-bold">${escapeHtml(m.round)}</div>
-                            <div class="text-xs sm:text-sm font-semibold text-slate-200">${escapeHtml(m.player1)} vs ${escapeHtml(m.player2)}</div>
-                            ${isClosed ? `<div class="text-[11px] text-amber-400">Eredmény: ${m.score1} - ${m.score2}</div>` : ''}
-                        </div>
-                        <div class="text-right flex flex-col items-end gap-1">
-                            <div class="text-xs text-slate-400">Tipp: ${tipStr}</div>
-                            ${badge}
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            openModal(
-                `<i class="fa-solid fa-list-ul text-amber-400"></i> ${escapeHtml(targetUser.displayName)} tippjei`,
-                `<div class="space-y-2.5">${itemsHtml || '<p class="text-slate-400">Még nincsenek mérkőzések.</p>'}</div>`
-            );
-        };
-
-        // =========================================================================
-        // 7. ADMIN PANEL & 1ST ROUND MATCH SEEDER
-        // =========================================================================
-        function renderAdminPanel() {
-            const isAdmin = !!currentUserProfile?.isAdmin;
-            const gateBox = document.getElementById('admin-gate-box');
-            const controlsBox = document.getElementById('admin-controls-box');
-
-            if (!isAdmin) {
-                gateBox.classList.remove('hidden');
-                controlsBox.classList.add('hidden');
-                return;
-            }
-
-            gateBox.classList.add('hidden');
-            controlsBox.classList.remove('hidden');
-
-            const lockBtn = document.getElementById('admin-toggle-winner-lock-btn');
-            if (tournamentSettings.winnerBettingLocked) {
-                lockBtn.textContent = 'Lezárva (Feloldás)';
-                lockBtn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold transition bg-red-500/20 text-red-400 border border-red-500/40 hover:bg-red-500/30';
-            } else {
-                lockBtn.textContent = 'Nyitva (Lezárás)';
-                lockBtn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold transition bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 hover:bg-emerald-500/30';
-            }
-
-            const visBtn = document.getElementById('admin-toggle-visibility-btn');
-            if (tournamentSettings.showOpenPredictions) {
-                visBtn.textContent = 'Látható mindenkinek';
-                visBtn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold transition bg-sky-500/20 text-sky-400 border border-sky-500/40';
-            } else {
-                visBtn.textContent = 'Rejtett (Ajánlott)';
-                visBtn.className = 'px-3.5 py-2 rounded-xl text-xs font-bold transition bg-slate-800 text-slate-200 border border-slate-700';
-            }
-
-            const officialInput = document.getElementById('admin-official-winner-input');
-            if (document.activeElement !== officialInput) {
-                officialInput.value = tournamentSettings.officialWinner || '';
-            }
-            document.getElementById('display-admin-pin').textContent = tournamentSettings.adminPin || '180180';
-
-            const adminMatchesContainer = document.getElementById('admin-matches-list');
-            const matchesList = Object.values(allMatches).sort((a, b) => new Date(a.startTime || 0) - new Date(b.startTime || 0));
-
-            if (matchesList.length === 0) {
-                adminMatchesContainer.innerHTML = `<p class="text-sm text-slate-400 text-center py-4">Nincs még mérkőzés. Adj hozzá újat fent, vagy kattints a "1. forduló meccseinek betöltése" gombra!</p>`;
-            } else {
-                adminMatchesContainer.innerHTML = matchesList.map(m => {
-                    const isClosed = m.status === 'CLOSED';
-                    return `
-                        <div class="bg-ally-950 border ${isClosed ? 'border-emerald-500/30' : 'border-slate-800'} rounded-xl p-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-                            <div>
-                                <div class="flex items-center gap-2 text-xs">
-                                    <span class="font-bold text-emerald-400 uppercase">${escapeHtml(m.round)}</span>
-                                    <span class="text-slate-500">•</span>
-                                    <span class="text-slate-400">${formatMatchDate(m.startTime)}</span>
-                                    <span class="text-slate-500">•</span>
-                                    <span class="text-slate-400">${m.setsToWin} nyert szettig</span>
-                                </div>
-                                <div class="font-display text-base sm:text-lg font-bold text-white mt-0.5">
-                                    ${escapeHtml(m.player1)} <span class="text-slate-500 text-xs mx-1">vs</span> ${escapeHtml(m.player2)}
-                                </div>
-                            </div>
-
-                            <div class="flex flex-wrap items-center gap-2">
-                                <div class="flex items-center gap-1.5 bg-ally-900 border border-slate-700 rounded-xl px-2.5 py-1.5">
-                                    <input type="number" id="admin-s1-${m.id}" min="0" max="${m.setsToWin}" value="${m.score1 !== null && m.score1 !== undefined ? m.score1 : ''}" placeholder="0"
-                                        class="w-10 bg-ally-950 border border-slate-700 rounded-lg text-center font-display font-bold text-white text-sm py-1 outline-none">
-                                    <span class="text-slate-400 font-bold">:</span>
-                                    <input type="number" id="admin-s2-${m.id}" min="0" max="${m.setsToWin}" value="${m.score2 !== null && m.score2 !== undefined ? m.score2 : ''}" placeholder="0"
-                                        class="w-10 bg-ally-950 border border-slate-700 rounded-lg text-center font-display font-bold text-white text-sm py-1 outline-none">
-                                </div>
-
-                                <button onclick="adminSaveMatchResult('${m.id}', ${m.setsToWin})" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-3 py-2 rounded-xl transition">
-                                    ${isClosed ? 'Eredmény frissítése' : 'Lezárás & Mentés'}
-                                </button>
-
-                                ${isClosed ? `
-                                    <button onclick="adminReopenMatch('${m.id}')" title="Újranyitás" class="bg-amber-500/20 hover:bg-amber-500/30 text-amber-400 border border-amber-500/30 text-xs px-2.5 py-2 rounded-xl transition">
-                                        <i class="fa-solid fa-rotate-left"></i>
-                                    </button>
-                                ` : ''}
-
-                                <button onclick="adminDeleteMatch('${m.id}')" title="Mérkőzés törlése" class="bg-red-500/15 hover:bg-red-500/30 text-red-400 border border-red-500/30 text-xs px-2.5 py-2 rounded-xl transition">
-                                    <i class="fa-solid fa-trash"></i>
-                                </button>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-            }
-
-            const adminUsersContainer = document.getElementById('admin-users-list');
-            const usersList = Object.values(allUsers).sort((a, b) => (a.displayName || '').localeCompare(b.displayName || '', 'hu'));
-            adminUsersContainer.innerHTML = usersList.map(u => {
-                const isSelf = u.uid === currentUser?.uid;
-                return `
-                    <div class="bg-ally-950 border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-2">
-                        <div class="truncate">
-                            <div class="text-sm font-bold text-white truncate">${escapeHtml(u.displayName)}</div>
-                            <div class="text-[11px] ${u.isAdmin ? 'text-red-400 font-semibold' : 'text-slate-500'}">
-                                ${u.isAdmin ? 'Adminisztrátor' : 'Játékos'}
-                            </div>
-                        </div>
-                        ${!isSelf ? `
-                            <button onclick="toggleUserAdminStatus('${u.uid}', ${!u.isAdmin})" class="text-xs px-2.5 py-1.5 rounded-lg border ${u.isAdmin ? 'border-slate-700 text-slate-300 hover:bg-slate-800' : 'border-red-500/40 text-red-400 bg-red-500/10 hover:bg-red-500/20'} transition flex-shrink-0">
-                                ${u.isAdmin ? 'Admin elvétele' : 'Adminná tétel'}
-                            </button>
-                        ` : `<span class="text-[11px] text-slate-500 px-2">Saját fiók</span>`}
-                    </div>
-                `;
-            }).join('');
-        }
-
-        window.verifyAdminPin = async function(e) {
-            e.preventDefault();
-            const enteredPin = document.getElementById('admin-pin-input').value.trim();
-            const validPin = tournamentSettings.adminPin || '180180';
-
-            if (enteredPin === validPin) {
-                try {
-                    await updateDoc(getPublicDoc('users', currentUser.uid), { isAdmin: true });
-                    showToast("Admin jogosultság sikeresen aktiválva!", "success");
-                } catch (err) {
-                    showToast("Hiba az aktiválás során.", "error");
-                }
-            } else {
-                showToast("Hibás Admin PIN kód!", "error");
-            }
-        };
-
-        window.promptChangeAdminPin = function() {
-            openModal(
-                `<i class="fa-solid fa-key text-amber-400"></i> Admin PIN módosítása`,
-                `<div class="space-y-3">
-                    <p class="text-xs text-slate-400">Adj meg egy új Admin PIN kódot (min. 4 karakter):</p>
-                    <input type="text" id="new-admin-pin-input" value="${escapeHtml(tournamentSettings.adminPin || '180180')}" minlength="4" class="w-full bg-ally-950 border border-slate-700 rounded-xl px-3.5 py-2 text-white text-sm outline-none">
-                </div>`,
-                `<button onclick="closeModal()" class="bg-slate-800 text-white px-4 py-2 rounded-xl text-sm">Mégse</button>
-                 <button onclick="saveNewAdminPin()" class="bg-emerald-600 text-white font-bold px-4 py-2 rounded-xl text-sm">Mentés</button>`
-            );
-        };
-
-        window.saveNewAdminPin = async function() {
-            const newPin = document.getElementById('new-admin-pin-input').value.trim();
-            if (newPin.length < 4) {
-                showToast("A PIN kód legyen legalább 4 karakter!", "error");
-                return;
-            }
-            await setDoc(getPublicDoc('settings', 'tournament'), { adminPin: newPin }, { merge: true });
-            closeModal();
-            showToast("Admin PIN sikeresen módosítva!", "success");
-        };
-
-        window.toggleUserAdminStatus = async function(targetUid, makeAdmin) {
-            try {
-                await updateDoc(getPublicDoc('users', targetUid), { isAdmin: makeAdmin });
-                showToast(makeAdmin ? "Admin jogosultság megadva." : "Admin jogosultság visszavonva.", "info");
-            } catch (err) {
-                showToast("Hiba történt.", "error");
-            }
-        };
-
-        window.toggleWinnerBettingLock = async function() {
-            const newVal = !tournamentSettings.winnerBettingLocked;
-            await setDoc(getPublicDoc('settings', 'tournament'), { winnerBettingLocked: newVal }, { merge: true });
-            showToast(newVal ? "Végső győztes tippelés lezárva!" : "Végső győztes tippelés újranyitva!", "info");
-        };
-
-        window.toggleOpenPredictionsVisibility = async function() {
-            const newVal = !tournamentSettings.showOpenPredictions;
-            await setDoc(getPublicDoc('settings', 'tournament'), { showOpenPredictions: newVal }, { merge: true });
-            showToast(newVal ? "Nyitott meccsek tippjei mostantól láthatók." : "Nyitott meccsek tippjei elrejtve.", "info");
-        };
-
-        window.setOfficialTournamentWinner = async function() {
-            const val = document.getElementById('admin-official-winner-input').value.trim();
-            await setDoc(getPublicDoc('settings', 'tournament'), { 
-                officialWinner: val,
-                winnerBettingLocked: val ? true : tournamentSettings.winnerBettingLocked
-            }, { merge: true });
-            showToast(val ? `Hivatalos VB győztes rögzítve: ${val} (+20 pont kiosztva!)` : "VB győztes törölve.", "success");
-        };
-
-        window.handleAddMatch = async function(e) {
-            e.preventDefault();
-            const roundSelect = document.getElementById('new-match-round');
-            const round = roundSelect.value;
-            const setsToWin = parseInt(document.getElementById('new-match-sets').value, 10);
-            const player1 = document.getElementById('new-match-p1').value.trim();
-            const player2 = document.getElementById('new-match-p2').value.trim();
-            const startTime = document.getElementById('new-match-time').value;
-
-            if (!player1 || !player2) return;
-
-            try {
-                await addDoc(getPublicCol('matches'), {
-                    round,
-                    setsToWin,
-                    player1,
-                    player2,
-                    startTime,
-                    status: 'OPEN',
-                    score1: null,
-                    score2: null,
-                    createdAt: new Date().toISOString()
-                });
-                document.getElementById('new-match-p1').value = '';
-                document.getElementById('new-match-p2').value = '';
-                showToast("Új mérkőzés sikeresen kiírva!", "success");
-            } catch (err) {
-                console.error("Add match error:", err);
-                showToast("Hiba a mérkőzés hozzáadásakor.", "error");
-            }
-        };
-
-        window.adminSaveMatchResult = async function(matchId, setsToWin) {
-            const s1Str = document.getElementById(`admin-s1-${matchId}`).value;
-            const s2Str = document.getElementById(`admin-s2-${matchId}`).value;
-
-            if (s1Str === '' || s2Str === '') {
-                showToast("Add meg mindkét játékos nyert szettjeinek számát!", "error");
-                return;
-            }
-
-            const s1 = parseInt(s1Str, 10);
-            const s2 = parseInt(s2Str, 10);
-
-            const validWin = (s1 === setsToWin && s2 >= 0 && s2 < setsToWin) || (s2 === setsToWin && s1 >= 0 && s1 < setsToWin);
-            if (!validWin) {
-                showToast(`Érvénytelen végeredmény! Ennél a meccsnél ${setsToWin} nyert szett szükséges a győzelemhez.`, "error");
-                return;
-            }
-
-            try {
-                await updateDoc(getPublicDoc('matches', matchId), {
-                    status: 'CLOSED',
-                    score1: s1,
-                    score2: s2
-                });
-                showToast("Végeredmény rögzítve, a tabella frissült!", "success");
-            } catch (err) {
-                console.error("Save result error:", err);
-                showToast("Hiba az eredmény mentésekor.", "error");
-            }
-        };
-
-        window.adminReopenMatch = async function(matchId) {
-            try {
-                await updateDoc(getPublicDoc('matches', matchId), {
-                    status: 'OPEN',
-                    score1: null,
-                    score2: null
-                });
-                showToast("Mérkőzés újranyitva tippelésre.", "info");
-            } catch (err) {
-                showToast("Hiba az újranyitáskor.", "error");
-            }
-        };
-
-        window.adminDeleteMatch = function(matchId) {
-            const m = allMatches[matchId];
-            if (!m) return;
-            openModal(
-                `<i class="fa-solid fa-trash text-red-400"></i> Mérkőzés törlése`,
-                `<p>Biztosan törölni szeretnéd a következő mérkőzést?</p>
-                 <p class="font-bold text-white mt-2">${escapeHtml(m.player1)} vs ${escapeHtml(m.player2)} (${escapeHtml(m.round)})</p>`,
-                `<button onclick="closeModal()" class="bg-slate-800 text-white px-4 py-2 rounded-xl text-sm">Mégse</button>
-                 <button onclick="confirmDeleteMatch('${matchId}')" class="bg-red-600 hover:bg-red-500 text-white font-bold px-4 py-2 rounded-xl text-sm">Törlés</button>`
-            );
-        };
-
-        window.confirmDeleteMatch = async function(matchId) {
-            try {
-                await deleteDoc(getPublicDoc('matches', matchId));
-                closeModal();
-                showToast("Mérkőzés törölve.", "info");
-            } catch (err) {
-                showToast("Hiba a törlés során.", "error");
-            }
-        };
-
-        // Seed All 64 1st Round Matches
-        async function seedInitialMatchesInternal() {
-            const firstRoundMatches = [
-                // Dec. 11. (Esti szakasz)
-                { player1: 'Joe Cullen', player2: 'Tommy Morris', startTime: '2026-12-11T20:00' },
-                { player1: 'Max Hopp', player2: 'Greg Ritchie', startTime: '2026-12-11T21:00' },
-                { player1: 'Luke Littler', player2: 'Christian Kist', startTime: '2026-12-11T22:00' },
-                { player1: 'Jeffrey de Graaf', player2: 'David Fidler', startTime: '2026-12-11T23:00' },
-
-                // Dec. 12. (Délutáni szakasz)
-                { player1: 'Scott Williams', player2: 'Jeffrey de Zwaan', startTime: '2026-12-12T13:30' },
-                { player1: 'Cameron Menzies', player2: 'Jack Drayton', startTime: '2026-12-12T14:30' },
-                { player1: 'Callan Rydz', player2: 'Kaya Baysal', startTime: '2026-12-12T15:30' },
-                { player1: 'Wessel Nijman', player2: 'Jamai van den Herik', startTime: '2026-12-12T16:30' },
-
-                // Dec. 12. (Esti szakasz)
-                { player1: 'Maik Kuivenhoven', player2: 'Adam Sevada', startTime: '2026-12-12T20:00' },
-                { player1: 'Niels Zonneveld', player2: 'Gary Mawson', startTime: '2026-12-12T21:00' },
-                { player1: 'James Wade', player2: 'Beau Greaves', startTime: '2026-12-12T22:00' },
-                { player1: 'Gabriel Clemens', player2: 'Mal Cuming', startTime: '2026-12-12T23:00' },
-
-                // Dec. 13. (Délutáni szakasz)
-                { player1: 'Ian White', player2: 'Kam Weng Cheng', startTime: '2026-12-13T13:30' },
-                { player1: 'Connor Scutt', player2: 'Carl Wilson', startTime: '2026-12-13T14:30' },
-                { player1: 'Andrew Gilding', player2: 'Lok Yin Lee', startTime: '2026-12-13T15:30' },
-                { player1: 'Chris Dobey', player2: 'Cor Dekker', startTime: '2026-12-13T16:30' },
-
-                // Dec. 13. (Esti szakasz)
-                { player1: 'Madars Razma', player2: 'Paolo Nebrida', startTime: '2026-12-13T20:00' },
-                { player1: 'Lukas Wenig', player2: 'Vicky Pruim', startTime: '2026-12-13T21:00' },
-                { player1: 'Gian van Veen', player2: 'Fred Krueger', startTime: '2026-12-13T22:00' },
-                { player1: 'Gary Anderson', player2: 'Jurjen van der Velde', startTime: '2026-12-13T23:00' },
-
-                // Dec. 14. (Esti szakasz)
-                { player1: 'Kim Huybrechts', player2: 'Haruki Muramatsu', startTime: '2026-12-14T20:00' },
-                { player1: 'Rob Cross', player2: 'Derek Coulson', startTime: '2026-12-14T21:00' },
-                { player1: 'Ross Smith', player2: 'Rusty-Jake Rodriguez', startTime: '2026-12-14T22:00' },
-                { player1: 'Michael Smith', player2: 'Brody Klinge', startTime: '2026-12-14T23:00' },
-
-                // Dec. 15. (Délutáni szakasz)
-                { player1: 'Justin Hood', player2: 'Daniel Larsson', startTime: '2026-12-15T13:30' },
-                { player1: 'Daryl Gurney', player2: 'András Borbély', startTime: '2026-12-15T14:30' },
-                { player1: 'Alan Soutar', player2: 'Alexander Merkx', startTime: '2026-12-15T15:30' },
-                { player1: 'Ryan Searle', player2: 'Tom Sykes', startTime: '2026-12-15T16:30' },
-
-                // Dec. 15. (Esti szakasz)
-                { player1: 'Cristo Reyes', player2: 'Archie Self', startTime: '2026-12-15T20:00' },
-                { player1: 'James Hurrell', player2: 'Charlie Manby', startTime: '2026-12-15T21:00' },
-                { player1: 'Jonny Clayton', player2: 'Joe Hunt', startTime: '2026-12-15T22:00' },
-                { player1: 'Damon Heta', player2: 'Anton Östlund', startTime: '2026-12-15T23:00' },
-
-                // Dec. 16. (Délutáni szakasz)
-                { player1: 'Sebastian Białecki', player2: 'Christian Perez', startTime: '2026-12-16T13:30' },
-                { player1: 'Rob Owen', player2: 'David Cameron', startTime: '2026-12-16T14:30' },
-                { player1: 'Kevin Doets', player2: 'Dawid Herberg', startTime: '2026-12-16T15:30' },
-                { player1: 'Josh Rock', player2: 'Adam Gawlas', startTime: '2026-12-16T16:30' },
-
-                // Dec. 16. (Esti szakasz)
-                { player1: 'Karel Sedláček', player2: 'David Munyua', startTime: '2026-12-16T20:00' },
-                { player1: 'Raymond van Barneveld', player2: 'Gemma Hayter', startTime: '2026-12-16T21:00' },
-                { player1: 'Luke Humphries', player2: 'Owen Bates', startTime: '2026-12-16T22:00' },
-                { player1: 'Niko Springer', player2: 'Tom Bissell', startTime: '2026-12-16T23:00' },
-
-                // Dec. 17. (Délutáni szakasz)
-                { player1: 'Mensur Suljović', player2: 'Stef Kosters', startTime: '2026-12-17T13:30' },
-                { player1: 'Ritchie Edhouse', player2: 'Darius Labanauskas', startTime: '2026-12-17T14:30' },
-                { player1: 'Dirk van Duijvenbode', player2: 'Rudie van Staden', startTime: '2026-12-17T15:30' },
-                { player1: 'Stephen Bunting', player2: 'Motomu Sakai', startTime: '2026-12-17T16:30' },
-
-                // Dec. 17. (Esti szakasz)
-                { player1: 'Bradley Brooks', player2: 'Paul Krohne', startTime: '2026-12-17T20:00' },
-                { player1: 'Jermaine Wattimena', player2: 'Jesús Salate', startTime: '2026-12-17T21:00' },
-                { player1: 'Gerwyn Price', player2: 'Raymond Smith', startTime: '2026-12-17T22:00' },
-                { player1: 'Ricky Evans', player2: 'Darryl Pilgrim', startTime: '2026-12-17T23:00' },
-
-                // Dec. 18. (Délutáni szakasz)
-                { player1: 'Brendan Dolan', player2: 'Ryuta Arihara', startTime: '2026-12-18T13:30' },
-                { player1: 'Ryan Joyce', player2: 'Leon Weber', startTime: '2026-12-18T14:30' },
-                { player1: 'Peter Wright', player2: 'Henry Coates', startTime: '2026-12-18T15:30' },
-                { player1: 'Martin Schindler', player2: 'Mario Vandenbogaerde', startTime: '2026-12-18T16:30' },
-
-                // Dec. 18. (Esti szakasz)
-                { player1: 'Mickey Mansell', player2: 'Cam Crabtree', startTime: '2026-12-18T20:00' },
-                { player1: 'Keane Barry', player2: 'Fallon Sherrock', startTime: '2026-12-18T21:00' },
-                { player1: 'Michael van Gerwen', player2: 'José Marques', startTime: '2026-12-18T22:00' },
-                { player1: "William O'Connor", player2: 'Lihao Wen', startTime: '2026-12-18T23:00' },
-
-                // Dec. 19. (Délutáni szakasz)
-                { player1: 'Richard Veenstra', player2: 'Man Lok Leung', startTime: '2026-12-19T13:30' },
-                { player1: 'Dave Chisnall', player2: 'Lisa Ashton', startTime: '2026-12-19T14:30' },
-                { player1: 'Krzysztof Ratajski', player2: 'Jim Long', startTime: '2026-12-19T15:30' },
-                { player1: 'Danny Noppert', player2: 'Brayden Hall', startTime: '2026-12-19T16:30' },
-
-                // Dec. 19. (Esti szakasz)
-                { player1: 'Mike De Decker', player2: 'Nitin Kumar', startTime: '2026-12-19T20:00' },
-                { player1: 'Ricardo Pietreczko', player2: 'Daniel Klose', startTime: '2026-12-19T21:00' },
-                { player1: 'Nathan Aspinall', player2: 'Jimmy van Schie', startTime: '2026-12-19T22:00' },
-                { player1: 'Luke Woodhouse', player2: 'Ben Robb', startTime: '2026-12-19T23:00' }
-            ];
-
-            for (const m of firstRoundMatches) {
-                const docId = `r1_${m.player1}_${m.player2}`.toLowerCase().replace(/[^a-z0-9]+/g, '_');
-                await setDoc(getPublicDoc('matches', docId), {
-                    round: '1. forduló',
-                    setsToWin: 3,
-                    player1: m.player1,
-                    player2: m.player2,
-                    startTime: m.startTime,
-                    status: 'OPEN',
-                    score1: null,
-                    score2: null,
-                    createdAt: new Date().toISOString()
-                }, { merge: true });
-            }
-        }
-
-        window.seedSampleMatches = async function() {
-            try {
-                showToast("1. forduló meccseinek betöltése folyamatban...", "info");
-                await seedInitialMatchesInternal();
-                showToast("Az 1. forduló mind a 64 mérkőzése betöltve!", "success");
-            } catch (err) {
-                console.error("Seed matches error:", err);
-                showToast("Hiba a meccsek betöltésekor.", "error");
-            }
-        };
-
-        // =========================================================================
-        // 8. TAB NAVIGATION
-        // =========================================================================
-        window.switchTab = function(tabName) {
-            activeTab = tabName;
-            ['predictions', 'leaderboard', 'admin'].forEach(t => {
-                const sec = document.getElementById(`tab-${t}`);
-                const btn = document.getElementById(`tab-btn-${t}`);
-                if (t === tabName) {
-                    sec.classList.remove('hidden');
-                    btn.className = 'tab-btn px-4 py-2.5 rounded-xl font-semibold text-sm flex items-center gap-2 transition bg-emerald-600 text-white shadow-lg shadow-emerald-950';
-                } else {
-                    sec.classList.add('hidden');
-                    btn.className = 'tab-btn px-4 py-2.5 rounded-xl font-semibold text-sm flex items-center gap-2 transition bg-ally-900 text-slate-300 hover:bg-ally-800 border border-slate-800';
-                }
-            });
-
-            const filterContainer = document.getElementById('round-filter-container');
-            if (tabName === 'predictions') {
-                filterContainer.classList.remove('hidden');
-            } else {
-                filterContainer.classList.add('hidden');
-            }
-        };
-
-        const defaultDate = new Date();
-        defaultDate.setHours(20, 0, 0, 0);
-        const tzOffset = defaultDate.getTimezoneOffset() * 60000;
-        const localISOTime = (new Date(defaultDate - tzOffset)).toISOString().slice(0, 16);
-        const matchTimeInput = document.getElementById('new-match-time');
-        if (matchTimeInput) matchTimeInput.value = localISOTime;
-
-        initAuth();
-    </script>
+          </article>
+        `;
+      }).join("");
+
+      updateStats();
+    }
+
+    matchesGrid.addEventListener("click", (e) => {
+      if (!e.target.classList.contains("save-btn")) return;
+      const card = e.target.closest(".match-card");
+      const id = card.dataset.id;
+      const match = MATCHES.find(m => m.id === id);
+      const s1 = parseInt(card.querySelector(".s1-input").value, 10);
+      const s2 = parseInt(card.querySelector(".s2-input").value, 10);
+
+      if (!isValidBestOfSetTip(s1, s2, match.maxSets)) {
+        showToast(`Érvénytelen szettarány! (${match.maxSets} nyert szettig tart.)`);
+        return;
+      }
+
+      tips[id] = { s1, s2, savedAt: new Date().toISOString() };
+      localStorage.setItem(STORAGE_KEY_TIPS, JSON.stringify(tips));
+      renderMatches();
+      showToast(`Tipp mentve: ${match.p1.name} ${s1}–${s2} ${match.p2.name}`);
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        renderMatches();
+      });
+    });
+
+    document.getElementById("editNameBtn").addEventListener("click", () => {
+      const next = prompt("Add meg a megjelenítendő nevet:", userName);
+      if (next && next.trim()) {
+        userName = next.trim();
+        localStorage.setItem(STORAGE_KEY_USER, userName);
+        updateUserUI();
+        showToast("Név frissítve!");
+      }
+    });
+
+    document.getElementById("clearTipsBtn").addEventListener("click", () => {
+      if (!Object.keys(tips).length) return;
+      if (confirm("Biztosan törlöd az összes mentett tippedet?")) {
+        tips = {};
+        localStorage.removeItem(STORAGE_KEY_TIPS);
+        renderMatches();
+        showToast("Minden tipp törölve.");
+      }
+    });
+
+    updateUserUI();
+    renderMatches();
+  </script>
 </body>
 </html>

@@ -152,6 +152,26 @@
       color: var(--accent);
     }
 
+    .logout-btn {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      margin-left: 4px;
+      transition: 0.15s ease;
+    }
+
+    .logout-btn:hover {
+      border-color: var(--danger);
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.12);
+    }
+
     /* Main Container */
     .container {
       max-width: 1240px;
@@ -159,26 +179,158 @@
       padding: 24px 20px 56px;
     }
 
-    .info-banner {
+    .top-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 920px) {
+      .top-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: 10px;
-      padding: 12px 16px;
-      margin-bottom: 20px;
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .panel-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
-      font-size: 13px;
+    }
+
+    .panel-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .panel-title .icon-gold {
+      color: var(--amber);
+    }
+
+    .panel-desc {
+      font-size: 12.5px;
       color: var(--text-muted);
     }
 
-    .info-banner strong {
+    .winner-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .winner-select {
+      flex: 1;
+      min-width: 210px;
+      height: 38px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      padding: 0 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .winner-select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .winner-saved-box {
+      background: var(--bg-card-alt);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .winner-saved-box strong {
+      color: #fde68a;
+    }
+
+    /* Standings Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th {
+      text-align: left;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-dim);
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 9px 10px;
+      border-bottom: 1px solid rgba(30, 52, 66, 0.55);
       color: var(--text);
     }
 
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.active-row {
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .rank-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--bg-card-alt);
+      color: var(--text-muted);
+    }
+
+    .rank-1 {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .pts-cell {
+      font-weight: 800;
+      color: var(--accent);
+      text-align: right;
+    }
+
+    /* Section Header & Filters */
     .section-header {
       display: flex;
       align-items: center;
@@ -226,34 +378,6 @@
       background: var(--accent-soft);
       border-color: var(--accent);
       color: var(--accent);
-    }
-
-    .stats-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-
-    .stat-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 16px;
-    }
-
-    .stat-label {
-      font-size: 11px;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .stat-value {
-      font-size: 20px;
-      font-weight: 700;
-      margin-top: 2px;
-      color: var(--text);
     }
 
     /* Matches Grid */
@@ -431,16 +555,105 @@
       border: none;
       border-radius: 7px;
       height: 32px;
-      padding: 0 12px;
+      padding: 0 14px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       transition: background 0.15s ease;
     }
 
+    .save-btn.tall {
+      height: 38px;
+      padding: 0 16px;
+    }
+
     .save-btn:hover {
       background: var(--accent-hover);
       color: #ffffff;
+    }
+
+    /* Login / Switch User Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 8, 12, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      place-items: center;
+      padding: 20px;
+      z-index: 40;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .modal-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .user-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .user-switch-btn {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .user-switch-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .new-user-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .text-input {
+      flex: 1;
+      height: 38px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      padding: 0 12px;
+      font-size: 13px;
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--accent);
     }
 
     .toast {
@@ -482,348 +695,19 @@
         </div>
       </div>
 
-      <div class="user-box">
+      <div class="user-box" id="userBox">
         <div class="avatar" id="userAvatar">MV</div>
         <div class="user-meta">
           <span class="user-name" id="userNameDisplay">mvarsanyi</span>
           <button class="user-edit" id="editNameBtn" type="button">Név szerkesztése</button>
         </div>
+        <button class="logout-btn" id="logoutBtn" type="button" title="Kilépés / Játékos váltása" aria-label="Kilépés">
+          ↪
+        </button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <div class="info-banner">
-      <div>
-        <strong>Rajt: 2026. december 11. (20:00 CET)</strong> — 1. forduló (3 nyert szettig / Bo5). Add meg a várt szettarányt (pl. <strong>3 : 1</strong>), majd kattints a <strong>Mentés</strong> gombra.
-      </div>
-      <div id="syncNote">Helyi mentés aktív (böngésző)</div>
-    </div>
-
-    <div class="stats-strip">
-      <div class="stat-card">
-        <div class="stat-label">Leadott tippek</div>
-        <div class="stat-value" id="statTips">0 / 0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Következő szakasz</div>
-        <div class="stat-value">Dec. 11. 20:00</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Formátum (1. kör)</div>
-        <div class="stat-value">Best of 5 (3)</div>
-      </div>
-    </div>
-
-    <div class="section-header">
-      <div class="section-title">
-        <span>▦</span>
-        <span>Mérkőzések (1. forduló)</span>
-      </div>
-
-      <div class="controls">
-        <button class="filter-btn active" data-filter="all" type="button">Összes</button>
-        <button class="filter-btn" data-filter="pending" type="button">Tippelésre vár</button>
-        <button class="filter-btn" data-filter="saved" type="button">Mentett tipp</button>
-        <button class="ghost-btn" id="clearTipsBtn" type="button">Tippek törlése</button>
-      </div>
-    </div>
-
-    <section class="matches-grid" id="matchesGrid"></section>
-  </main>
-
-  <div class="toast" id="toast">Tipp elmentve!</div>
-
-  <script>
-    // 2027-es (2026/27) PDC Darts VB – 1. fordulós mérkőzések (CET időzónában)
-    const MATCHES = [
-      {
-        id: "m01",
-        num: "01.",
-        round: "1. FORDULÓ",
-        format: "3 nyert szettig (Bo5)",
-        maxSets: 3,
-        kickoff: "2026. dec. 11. 20:00",
-        p1: { name: "Joe Cullen", country: "Anglia" },
-        p2: { name: "Tommy Morris", country: "Anglia" }
-      },
-      {
-        id: "m02",
-        num: "02.",
-        round: "1. FORDULÓ",
-        format: "3 nyert szettig (Bo5)",
-        maxSets: 3,
-        kickoff: "2026. dec. 11. 20:45",
-        p1: { name: "Max Hopp", country: "Németország" },
-        p2: { name: "Greg Ritchie", country: "Skócia" }
-      },
-      {
-        id: "m03",
-        num: "03.",
-        round: "1. FORDULÓ",
-        format: "3 nyert szettig (Bo5)",
-        maxSets: 3,
-        kickoff: "2026. dec. 11. 21:30",
-        p1: { name: "Luke Littler", country: "Anglia" },
-        p2: { name: "Christian Kist", country: "Hollandia" }
-      },
-      {
-        id: "m04",
-        num: "04.",
-        round: "1. FORDULÓ",
-        format: "3 nyert szettig (Bo5)",
-        maxSets: 3,
-        kickoff: "2026. dec. 11. 22:15",
-        p1: { name: "Jeffrey de Graaf", country: "Svédország" },
-        p2: { name: "David Fidler", country: "Csehország" }
-      },
-      {
-        id: "m05",
-        num: "05.",
-        round: "1. FORDULÓ",
-        format: "3 nyert szettig (Bo5)",
-        maxSets: 3,
-        kickoff: "2026. dec. 12. 13:30",
-        p1: { name: "Scott Williams", country: "Anglia" },
-        p2: { name: "Jeffrey de Zwaan", country: "Hollandia" }
-      },
-      {
-        id: "m06",
-        num: "06.",
-        round: "1. FORDULÓ",
-        format: "3 nyert szettig (Bo5)",
-        maxSets: 3,
-        kickoff: "2026. dec. 12. 14:15",
-        p1: { name: "Cameron Menzies", country: "Skócia" },
-        p2: { name: "Jack Drayton", country: "Anglia" }
-      },
-      {
-        id: "m07",
-        num: "07.",
-        round: "1. FORDULÓ",
-        format: "3 nyert szettig (Bo5)",
-        maxSets: 3,
-        kickoff: "2026. dec. 12. 15:00",
-        p1: { name: "Callan Rydz", country: "Anglia" },
-        p2: { name: "Kaya Baysal", country: "Törökország" }
-      },
-      {
-        id: "m08",
-        num: "08.",
-        round: "1. FORDULÓ",
-        format: "3 nyert szettig (Bo5)",
-        maxSets: 3,
-        kickoff: "2026. dec. 12. 15:45",
-        p1: { name: "Wessel Nijman", country: "Hollandia" },
-        p2: { name: "Jamai van den Herik", country: "Hollandia" }
-      },
-      {
-        id: "m09",
-        num: "09.",
-        round: "1. FORDULÓ",
-        format: "3 nyert szettig (Bo5)",
-        maxSets: 3,
-        kickoff: "2026. dec. 12. 20:00",
-        p1: { name: "Maik Kuivenhoven", country: "Hollandia" },
-        p2: { name: "Adam Sevada", country: "USA" }
-      },
-      {
-        id: "m10",
-        num: "10.",
-        round: "1. FORDULÓ",
-        format: "3 nyert szettig (Bo5)",
-        maxSets: 3,
-        kickoff: "2026. dec. 12. 20:45",
-        p1: { name: "Niels Zonneveld", country: "Hollandia" },
-        p2: { name: "Gary Mawson", country: "USA" }
-      },
-      {
-        id: "m11",
-        num: "11.",
-        round: "1. FORDULÓ",
-        format: "3 nyert szettig (Bo5)",
-        maxSets: 3,
-        kickoff: "2026. dec. 12. 21:30",
-        p1: { name: "James Wade", country: "Anglia" },
-        p2: { name: "Beau Greaves", country: "Anglia" }
-      },
-      {
-        id: "m12",
-        num: "12.",
-        round: "1. FORDULÓ",
-        format: "3 nyert szettig (Bo5)",
-        maxSets: 3,
-        kickoff: "2026. dec. 12. 22:15",
-        p1: { name: "Gabriel Clemens", country: "Németország" },
-        p2: { name: "Mal Cuming", country: "Ausztrália" }
-      }
-    ];
-
-    const STORAGE_KEY_TIPS = "pdc_darts_vb_2027_tips_v1";
-    const STORAGE_KEY_USER = "pdc_darts_vb_2027_user_v1";
-
-    let tips = JSON.parse(localStorage.getItem(STORAGE_KEY_TIPS) || "{}");
-    let userName = localStorage.getItem(STORAGE_KEY_USER) || "mvarsanyi";
-    let activeFilter = "all";
-
-    const matchesGrid = document.getElementById("matchesGrid");
-    const statTips = document.getElementById("statTips");
-    const userNameDisplay = document.getElementById("userNameDisplay");
-    const userAvatar = document.getElementById("userAvatar");
-    const toastEl = document.getElementById("toast");
-
-    function showToast(msg) {
-      toastEl.textContent = msg;
-      toastEl.classList.add("show");
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2000);
-    }
-
-    function updateUserUI() {
-      userNameDisplay.textContent = userName;
-      const clean = userName.trim();
-      userAvatar.textContent = clean.length >= 2
-        ? clean.slice(0, 2).toUpperCase()
-        : (clean[0] || "M").toUpperCase();
-    }
-
-    function updateStats() {
-      const savedCount = MATCHES.filter(m => Boolean(tips[m.id])).length;
-      statTips.textContent = `${savedCount} / ${MATCHES.length}`;
-    }
-
-    function isValidBestOfSetTip(s1, s2, winSets) {
-      if (!Number.isInteger(s1) || !Number.isInteger(s2)) return false;
-      if (s1 < 0 || s2 < 0) return false;
-      if (s1 === winSets && s2 < winSets) return true;
-      if (s2 === winSets && s1 < winSets) return true;
-      return false;
-    }
-
-    function renderMatches() {
-      const filtered = MATCHES.filter(m => {
-        const hasTip = Boolean(tips[m.id]);
-        if (activeFilter === "pending") return !hasTip;
-        if (activeFilter === "saved") return hasTip;
-        return true;
-      });
-
-      matchesGrid.innerHTML = filtered.map(m => {
-        const saved = tips[m.id];
-        const val1 = saved ? saved.s1 : "";
-        const val2 = saved ? saved.s2 : "";
-        const statusClass = saved ? "status-saved" : "status-waiting";
-        const statusText = saved ? "Tipp mentve" : "Tippelésre vár";
-        const tipText = saved
-          ? `Tipped: <strong>${saved.s1} : ${saved.s2}</strong>`
-          : `Tipped: <strong>- : -</strong>`;
-
-        return `
-          <article class="match-card" data-id="${m.id}">
-            <div class="match-top">
-              <div class="round-info">${m.num} ${m.round} <span>· ${m.format}</span></div>
-              <span class="status-pill ${statusClass}">${statusText}</span>
-            </div>
-
-            <div class="match-body">
-              <div class="player">
-                <span class="player-name">${m.p1.name}</span>
-                <span class="player-country">${m.p1.country}</span>
-              </div>
-
-              <div class="vs-box">
-                <span class="vs-badge">VS</span>
-                <span class="kickoff">🕒 ${m.kickoff}</span>
-              </div>
-
-              <div class="player right">
-                <span class="player-name">${m.p2.name}</span>
-                <span class="player-country">${m.p2.country}</span>
-              </div>
-            </div>
-
-            <div class="match-footer">
-              <div class="tip-summary">${tipText}</div>
-              <div class="tip-controls">
-                <input
-                  type="number"
-                  min="0"
-                  max="${m.maxSets}"
-                  class="score-input s1-input"
-                  value="${val1}"
-                  placeholder="-"
-                  aria-label="${m.p1.name} szettek"
-                />
-                <span class="colon">:</span>
-                <input
-                  type="number"
-                  min="0"
-                  max="${m.maxSets}"
-                  class="score-input s2-input"
-                  value="${val2}"
-                  placeholder="-"
-                  aria-label="${m.p2.name} szettek"
-                />
-                <button class="save-btn" type="button">Mentés</button>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
-
-      updateStats();
-    }
-
-    matchesGrid.addEventListener("click", (e) => {
-      if (!e.target.classList.contains("save-btn")) return;
-      const card = e.target.closest(".match-card");
-      const id = card.dataset.id;
-      const match = MATCHES.find(m => m.id === id);
-      const s1 = parseInt(card.querySelector(".s1-input").value, 10);
-      const s2 = parseInt(card.querySelector(".s2-input").value, 10);
-
-      if (!isValidBestOfSetTip(s1, s2, match.maxSets)) {
-        showToast(`Érvénytelen szettarány! (${match.maxSets} nyert szettig tart.)`);
-        return;
-      }
-
-      tips[id] = { s1, s2, savedAt: new Date().toISOString() };
-      localStorage.setItem(STORAGE_KEY_TIPS, JSON.stringify(tips));
-      renderMatches();
-      showToast(`Tipp mentve: ${match.p1.name} ${s1}–${s2} ${match.p2.name}`);
-    });
-
-    document.querySelectorAll(".filter-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeFilter = btn.dataset.filter;
-        renderMatches();
-      });
-    });
-
-    document.getElementById("editNameBtn").addEventListener("click", () => {
-      const next = prompt("Add meg a megjelenítendő nevet:", userName);
-      if (next && next.trim()) {
-        userName = next.trim();
-        localStorage.setItem(STORAGE_KEY_USER, userName);
-        updateUserUI();
-        showToast("Név frissítve!");
-      }
-    });
-
-    document.getElementById("clearTipsBtn").addEventListener("click", () => {
-      if (!Object.keys(tips).length) return;
-      if (confirm("Biztosan törlöd az összes mentett tippedet?")) {
-        tips = {};
-        localStorage.removeItem(STORAGE_KEY_TIPS);
-        renderMatches();
-        showToast("Minden tipp törölve.");
-      }
-    });
-
-    updateUserUI();
-    renderMatches();
-  </script>
-</body>
-</html>
+    <section class="top-grid">
+      <!-- Végső gy

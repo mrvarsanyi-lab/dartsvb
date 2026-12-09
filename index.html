@@ -1,4 +1,4 @@
-    <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="hu" class="dark">
 <head>
     <meta charset="UTF-8">
@@ -126,7 +126,7 @@
             <p class="text-slate-400 text-sm mt-1">Kapcsolódás a közösségi adatbázishoz</p>
         </div>
 
-        <!-- Profile Setup / Auth View (Shown if user needs to set name or log in) -->
+        <!-- Profile Setup / Auth View -->
         <div id="auth-view" class="hidden max-w-md mx-auto my-8">
             <div class="bg-ally-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl dartboard-ring">
                 <div class="text-center mb-6">
@@ -137,7 +137,7 @@
                     <p class="text-slate-400 text-sm mt-2">Add meg a neved, amivel a közösségi tabellán szerepelni szeretnél! (Ha már regisztráltál egy névvel és PIN-nel, ugyanazzal a névvel és PIN-nel bárhonnan visszaléphetsz.)</p>
                 </div>
 
-                <!-- Community Join / Login Form (Nickname + Optional 4-digit PIN for multi-device recovery) -->
+                <!-- Community Join / Login Form -->
                 <form id="quick-join-form" class="space-y-4">
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Játékosnév / Becenév *</label>
@@ -262,7 +262,7 @@
                                 </span>
                             </div>
                             <h3 class="text-xl sm:text-2xl font-display uppercase tracking-wide text-white">Ki nyeri a PDC Darts Világbajnokságot?</h3>
-                            <p class="text-xs sm:text-sm text-slate-300">Tippeld meg a Sid Waddell-trófea végső győztesét! A helyes tipp +20 pontot ér a végső elszámolásnál.</p>
+                            <p class="text-xs sm:text-sm text-slate-300">Tippeld meg a Sid Waddell-trófea végső győztesét! A helyes tipp +20 pontot ér a végső elszámolásnál. <strong class="text-amber-300">A leadott tipp végleges, utólag nem módosítható!</strong></p>
                             
                             <!-- Official Tournament Winner Banner if decided -->
                             <div id="official-tournament-winner-display" class="hidden mt-3 p-3 rounded-xl bg-amber-500/20 border border-amber-400/50 flex items-center gap-3">
@@ -278,7 +278,7 @@
                         <div id="winner-selection-controls" class="w-full lg:w-96 bg-ally-950/90 border border-slate-800 rounded-xl p-4 space-y-3">
                             <div>
                                 <label class="block text-xs font-semibold text-slate-400 mb-1">Válassz esélyest a listából:</label>
-                                <select id="winner-select" onchange="handleWinnerSelectChange()" class="w-full bg-ally-900 border border-slate-700 focus:border-amber-500 rounded-xl px-3 py-2.5 text-sm text-white outline-none">
+                                <select id="winner-select" onchange="handleWinnerSelectChange()" class="w-full bg-ally-900 border border-slate-700 focus:border-amber-500 rounded-xl px-3 py-2.5 text-sm text-white outline-none disabled:opacity-60 disabled:cursor-not-allowed">
                                     <option value="">-- Válassz játékost --</option>
                                     <option value="Luke Littler">Luke Littler</option>
                                     <option value="Luke Humphries">Luke Humphries</option>
@@ -292,14 +292,15 @@
                                     <option value="Jonny Clayton">Jonny Clayton</option>
                                     <option value="Chris Dobey">Chris Dobey</option>
                                     <option value="Damon Heta">Damon Heta</option>
-                                    <option value="Dimitri Van den Bergh">Dimitri Van den Bergh</option>
+                                    <option value="Gian van Veen">Gian van Veen</option>
+                                    <option value="Josh Rock">Josh Rock</option>
                                     <option value="Peter Wright">Peter Wright</option>
                                     <option value="Michael Smith">Michael Smith</option>
                                     <option value="CUSTOM">Egyéb játékos megadása...</option>
                                 </select>
                             </div>
                             <div id="winner-custom-wrapper" class="hidden">
-                                <input type="text" id="winner-custom-input" placeholder="Írd be a játékos nevét..." class="w-full bg-ally-900 border border-slate-700 focus:border-amber-500 rounded-xl px-3 py-2 text-sm text-white outline-none">
+                                <input type="text" id="winner-custom-input" placeholder="Írd be a játékos nevét..." class="w-full bg-ally-900 border border-slate-700 focus:border-amber-500 rounded-xl px-3 py-2 text-sm text-white outline-none disabled:opacity-60 disabled:cursor-not-allowed">
                             </div>
                             <div class="flex items-center justify-between gap-2 pt-1">
                                 <div class="text-xs text-slate-400 truncate">
@@ -314,12 +315,12 @@
                 </div>
 
                 <!-- Matches List Header -->
-                <div class="flex items-center justify-between">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                     <h3 class="text-xl font-display uppercase tracking-wide text-white flex items-center gap-2">
                         <i class="fa-solid fa-calendar-days text-emerald-400"></i>
                         <span>Mérkőzések</span>
                     </h3>
-                    <span class="text-xs text-slate-400">Add meg a szett eredményt (pl. 3 - 1) és kattints a Mentésre</span>
+                    <span class="text-xs text-slate-400">Add meg a szett eredményt (pl. 3 - 1) és kattints a Mentésre (a leadott tipp utólag nem módosítható)</span>
                 </div>
 
                 <!-- Matches Grid -->
@@ -369,7 +370,7 @@
             <!-- TAB 3: ADMIN PANEL -->
             <section id="tab-admin" class="hidden space-y-6">
                 
-                <!-- Admin Access Gate (Shown if user is not currently admin) -->
+                <!-- Admin Access Gate -->
                 <div id="admin-gate-box" class="bg-ally-900 border border-red-500/30 rounded-2xl p-6 max-w-lg mx-auto text-center space-y-4">
                     <div class="w-14 h-14 rounded-2xl bg-red-500/10 border border-red-500/30 flex items-center justify-center mx-auto text-red-400">
                         <i class="fa-solid fa-lock text-2xl"></i>
@@ -383,7 +384,7 @@
                     <p class="text-[11px] text-slate-500">Tipp: Az elsőként regisztráló felhasználó automatikusan admin jogosultságot kap.</p>
                 </div>
 
-                <!-- Actual Admin Controls (Shown when user IS admin) -->
+                <!-- Actual Admin Controls -->
                 <div id="admin-controls-box" class="hidden space-y-6">
                     
                     <!-- Top Admin Grid: Tournament Winner & Settings -->
@@ -429,13 +430,13 @@
                                 </div>
                             </div>
 
-                            <!-- Admin PIN & Role Management -->
+                            <!-- Admin PIN & Seed 1st Round -->
                             <div class="pt-3 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-400">
                                 <span>Jelenlegi Admin PIN: <strong id="display-admin-pin" class="text-white">180180</strong></span>
-                                <div class="flex gap-2">
+                                <div class="flex flex-wrap gap-2">
                                     <button onclick="promptChangeAdminPin()" class="text-sky-400 hover:underline">PIN módosítása</button>
                                     <span>•</span>
-                                    <button onclick="seedSampleMatches()" class="text-emerald-400 hover:underline">Minta meccsek betöltése</button>
+                                    <button onclick="seedSampleMatches()" class="text-emerald-400 hover:underline font-semibold">1. forduló meccseinek betöltése (64 meccs)</button>
                                 </div>
                             </div>
                         </div>
@@ -480,7 +481,7 @@
                                     </div>
                                     <div>
                                         <label class="block text-xs text-slate-400 mb-1">2. Játékos (Vendég) *</label>
-                                        <input type="text" id="new-match-p2" required placeholder="Pl. Thibault Tricole" class="w-full bg-ally-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-emerald-500">
+                                        <input type="text" id="new-match-p2" required placeholder="Pl. Owen Bates" class="w-full bg-ally-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-emerald-500">
                                     </div>
                                 </div>
 
@@ -568,24 +569,89 @@
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // =========================================================================
-        // 1. FIREBASE KONFIGURÁCIÓ (GITHUB PAGES / SAJÁT TÁRHELY BEÁLLÍTÁS)
-        // Másold be ide a saját Firebase projekted adatait a Firebase Console-ból!
-        // (Project Settings -> General -> Your apps -> Web app -> firebaseConfig)
+        // 0. GLOBAL UI HELPERS (Toast, Modal, Date Formatter, HTML Escape)
         // =========================================================================
-    const MANUAL_FIREBASE_CONFIG = {
-  apiKey: "AIzaSyApPGYjjbNpUX4HLaLPO9JomlozpTIduf0",
-  authDomain: "dartsvb-5bb54.firebaseapp.com",
-  projectId: "dartsvb-5bb54",
-  storageBucket: "dartsvb-5bb54.firebasestorage.app",
-  messagingSenderId: "156799410582",
-  appId: "1:156799410582:web:10b1864e459f7a1f3abdb7",
-  measurementId: "G-QX8X370EK3"
-};
+        window.escapeHtml = function(str) {
+            return String(str ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        };
+        const escapeHtml = (...args) => window.escapeHtml(...args);
+
+        window.showToast = function(message, type = "info") {
+            const container = document.getElementById("toast-container");
+            if (!container) {
+                console[type === "error" ? "error" : "log"](`[Toast:${type}]`, message);
+                return;
+            }
+            const styles = {
+                success: "bg-emerald-950/95 border-emerald-500/60 text-emerald-200",
+                error: "bg-red-950/95 border-red-500/60 text-red-200",
+                info: "bg-ally-900/95 border-slate-700 text-slate-200"
+            };
+            const icons = {
+                success: "fa-circle-check text-emerald-400",
+                error: "fa-circle-exclamation text-red-400",
+                info: "fa-circle-info text-sky-400"
+            };
+            const el = document.createElement("div");
+            el.className = `pointer-events-auto border ${styles[type] || styles.info} rounded-xl px-4 py-3 shadow-2xl backdrop-blur-md flex items-start gap-2.5 text-xs sm:text-sm transition-all duration-300`;
+            el.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} mt-0.5 flex-shrink-0"></i><span class="flex-1">${escapeHtml(message)}</span>`;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = "0";
+                el.style.transform = "translateY(8px)";
+                setTimeout(() => el.remove(), 300);
+            }, 4200);
+        };
+        const showToast = (...args) => window.showToast(...args);
+
+        window.openModal = function(titleHtml, bodyHtml, footerHtml = "") {
+            const modal = document.getElementById("custom-modal");
+            document.getElementById("modal-title").innerHTML = titleHtml || "";
+            document.getElementById("modal-body").innerHTML = bodyHtml || "";
+            document.getElementById("modal-footer").innerHTML = footerHtml || `<button onclick="closeModal()" class="bg-slate-800 hover:bg-slate-700 text-white px-4 py-2 rounded-xl text-sm">Bezárás</button>`;
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        };
+
+        window.closeModal = function() {
+            const modal = document.getElementById("custom-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        };
+
+        function formatMatchDate(isoStr) {
+            if (!isoStr) return "Időpont egyeztetés alatt";
+            const d = new Date(isoStr);
+            if (isNaN(d.getTime())) return escapeHtml(isoStr);
+            return d.toLocaleString("hu-HU", {
+                year: "numeric",
+                month: "short",
+                day: "numeric",
+                hour: "2-digit",
+                minute: "2-digit"
+            });
+        }
+
         // =========================================================================
+        // 1. FIREBASE KONFIGURÁCIÓ
+        // =========================================================================
+        const MANUAL_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyApPGYjjbNpUX4HLaLPO9JomlozpTIduf0",
+            authDomain: "dartsvb-5bb54.firebaseapp.com",
+            projectId: "dartsvb-5bb54",
+            storageBucket: "dartsvb-5bb54.firebasestorage.app",
+            messagingSenderId: "156799410582",
+            appId: "1:156799410582:web:10b1864e459f7a1f3abdb7",
+            measurementId: "G-QX8X370EK3"
+        };
 
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'pdc-darts-vb-tippjatek';
         
-        // Resolve Firebase Config: 1. Environment variable -> 2. Hardcoded MANUAL_FIREBASE_CONFIG -> 3. Browser localStorage
         function resolveFirebaseConfig() {
             if (typeof __firebase_config !== 'undefined' && __firebase_config) {
                 try {
@@ -608,11 +674,9 @@
 
         const firebaseConfig = resolveFirebaseConfig();
 
-        // Parse pasted JS object or JSON string from Firebase Console
         window.parseFirebaseSnippet = function(rawText) {
             if (!rawText || !rawText.trim()) return null;
             let text = rawText.trim();
-            // Extract object literal if user pasted full `const firebaseConfig = { ... };`
             const firstBrace = text.indexOf('{');
             const lastBrace = text.lastIndexOf('}');
             if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
@@ -621,7 +685,6 @@
             try {
                 return JSON.parse(text);
             } catch (e) {
-                // Convert unquoted JS keys (apiKey: "...") to valid JSON ("apiKey": "...")
                 try {
                     const jsonified = text
                         .replace(/\/\/.*$/gm, '')
@@ -674,11 +737,6 @@
                 `<div class="space-y-3 text-xs sm:text-sm">
                     <p class="text-slate-300">A közösségi tippjáték működéséhez egy ingyenes Google Firebase projektre van szükség. Másold be ide a Firebase Console-ból kapott <code class="text-amber-400">firebaseConfig</code> objektumot:</p>
                     <textarea id="setup-firebase-textarea" rows="7" placeholder='const firebaseConfig = {\n  apiKey: "AIzaSy...",\n  authDomain: "projekt.firebaseapp.com",\n  projectId: "projekt-id",\n  ...\n};' class="w-full bg-ally-950 border border-slate-700 focus:border-emerald-500 rounded-xl p-3 font-mono text-xs text-emerald-300 outline-none">${escapeHtml(currentJson)}</textarea>
-                    <div class="bg-ally-950 border border-slate-800 rounded-xl p-3 text-xs text-slate-400 space-y-1">
-                        <div class="font-bold text-slate-200">Fontos a GitHub Pages megosztáshoz:</div>
-                        <p>1. A böngészőben történő mentés csak a te gépeden él. Ahhoz, hogy a meghívott barátaidnak ne kelljen beírniuk semmit, másold be a <code class="text-amber-400">MANUAL_FIREBASE_CONFIG</code> blokkot közvetlenül az <strong>index.html</strong> fájlba a GitHub feltöltés előtt!</p>
-                        <p>2. A Firebase Console-ban engedélyezd az <strong>Authentication -> Sign-in method -> Anonymous</strong> belépést és a <strong>Firestore Database</strong> adatbázist.</p>
-                    </div>
                 </div>`,
                 `<div class="flex flex-wrap justify-between w-full gap-2">
                     <button onclick="copyGeneratedIndexSnippet()" class="bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/30 px-3 py-2 rounded-xl text-xs font-semibold transition">
@@ -698,58 +756,37 @@
                     <i class="fa-solid fa-wrench mr-1.5"></i>Beállításra vár
                 </span>
             `;
-            document.getElementById('app-loader').innerHTML = `
-                <div class="bg-ally-900 border border-amber-500/40 rounded-2xl p-6 sm:p-8 max-w-2xl w-full text-left shadow-2xl space-y-5">
-                    <div class="flex items-center gap-3.5 border-b border-slate-800 pb-4">
-                        <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 flex-shrink-0">
-                            <i class="fa-solid fa-rocket text-2xl"></i>
-                        </div>
-                        <div>
-                            <h2 class="text-xl sm:text-2xl font-display uppercase tracking-wide text-white">Első indítás – Firebase csatlakoztatása</h2>
-                            <p class="text-xs sm:text-sm text-slate-400">GitHub Pages és saját tárhely előkészítése a közös élő tabellához</p>
-                        </div>
-                    </div>
-
-                    <div class="space-y-3 text-xs sm:text-sm text-slate-300">
-                        <p>Hogy minden játékos ugyanazokat a meccseket és a valós időben frissülő tabellát lássa, kapcsold össze az oldalt egy ingyenes <strong>Google Firebase</strong> adatbázissal (kb. 2 perc):</p>
-                        
-                        <ol class="list-decimal list-inside space-y-1.5 bg-ally-950/90 border border-slate-800 rounded-xl p-4 text-slate-300">
-                            <li>Nyisd meg a <a href="https://console.firebase.google.com/" target="_blank" rel="noopener" class="text-emerald-400 underline font-semibold">Firebase Console</a> oldalt és hozz létre egy új projektet.</li>
-                            <li>A bal menüben kapcsold be a <strong>Build → Authentication → Anonymous</strong> (Névtelen) bejelentkezést.</li>
-                            <li>Hozz létre egy <strong>Build → Firestore Database</strong> adatbázist (<em>Test mode</em>-ban indítva azonnal írható/olvasható).</li>
-                            <li>A <strong>Project Settings (fogaskerék) → General</strong> menüben adj hozzá egy <strong>Web appot (&lt;/&gt;)</strong>, és másold ki a <code class="text-amber-400">firebaseConfig</code> kódot alább:</li>
-                        </ol>
-                    </div>
-
-                    <div class="space-y-2">
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400">Illeszd be ide a Firebase konfigurációt:</label>
-                        <textarea id="setup-firebase-textarea" rows="6" placeholder='const firebaseConfig = {\n  apiKey: "AIzaSy...",\n  authDomain: "sajat-projekt.firebaseapp.com",\n  projectId: "sajat-projekt",\n  storageBucket: "sajat-projekt.firebasestorage.app",\n  messagingSenderId: "123456789",\n  appId: "1:123456789:web:abcdef"\n};' class="w-full bg-ally-950 border border-slate-700 focus:border-emerald-500 rounded-xl p-3.5 font-mono text-xs text-emerald-300 outline-none"></textarea>
-                    </div>
-
-                    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
-                        <button type="button" onclick="copyGeneratedIndexSnippet()" class="w-full sm:w-auto bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/30 font-semibold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-copy"></i>
-                            <span>Kód másolása az index.html-be</span>
-                        </button>
-                        <button type="button" onclick="saveLocalFirebaseConfig()" class="w-full sm:w-auto bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm shadow-lg transition flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-plug"></i>
-                            <span>Csatlakozás és Indítás</span>
-                        </button>
-                    </div>
-
-                    <p class="text-[11px] text-slate-500 border-t border-slate-800/80 pt-3">
-                        <i class="fa-solid fa-circle-info text-sky-400 mr-1"></i>
-                        <strong>GitHub megosztáshoz:</strong> Miután kipróbáltad, illeszd be a kimásolt <code class="text-slate-300">MANUAL_FIREBASE_CONFIG</code> blokkot az <code class="text-slate-300">index.html</code> fájl elejére és töltsd fel GitHub-ra – így a linket megnyitó társaid már rögtön a belépőképernyőt látják!
-                    </p>
-                </div>`;
             throw new Error("Waiting for Firebase configuration");
         }
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app);
-// ... existing code ... -->
-        // 2. Authentication Flow (GitHub Pages friendly: Anonymous Auth + Nickname & Optional PIN)
+
+        // Application State
+        let currentUser = null;
+        let currentUserProfile = null;
+        let allUsers = {};
+        let allMatches = {};
+        let allPredictions = {};
+        let tournamentSettings = {
+            officialWinner: "",
+            winnerBettingLocked: false,
+            showOpenPredictions: false,
+            adminPin: "180180"
+        };
+        let activeTab = 'predictions';
+        window.unsubscribers = [];
+
+        const getPublicCol = (colName) =>
+            collection(db, "artifacts", appId, "public", "data", colName);
+
+        const getPublicDoc = (colName, docId) =>
+            doc(db, "artifacts", appId, "public", "data", colName, docId);
+
+        // =========================================================================
+        // 2. AUTHENTICATION FLOW
+        // =========================================================================
         async function initAuth() {
             try {
                 if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
@@ -767,21 +804,6 @@
             }
         }
 
-let currentUser = null;
-        let currentUserProfile = null;
-        let unsubscribers = [];
-        const getPublicCol = (colName) =>
-            collection(db, "artifacts", appId, "public", "data", colName);
-
-        const getPublicDoc = (colName, docId) =>
-            doc(db, "artifacts", appId, "public", "data", colName, docId);
-
-        if (typeof window.showToast !== "function") {
-            window.showToast = function (message, type = "info") {
-                console[type === "error" ? "error" : "log"](`[Toast:${type}]`, message);
-            };
-        }
-        const showToast = (...args) => window.showToast(...args);
         onAuthStateChanged(auth, async (user) => {
             currentUser = user;
             if (user) {
@@ -797,15 +819,14 @@ let currentUser = null;
 
         async function handleUserSignedIn(user) {
             try {
-                // Check if user has a linked profile ID in localStorage (for multi-device PIN recovery)
                 const linkedProfileUid = localStorage.getItem('darts_vb_profile_uid') || user.uid;
                 const userDocRef = getPublicDoc('users', linkedProfileUid);
                 const userSnap = await getDoc(userDocRef);
 
                 if (userSnap.exists()) {
                     currentUserProfile = userSnap.data();
-                    // Keep active profile UID consistent across all prediction/user queries
                     currentUser = { ...user, uid: linkedProfileUid };
+                    await ensureTournamentSeeded();
                     startRealtimeSync();
                 } else {
                     const pendingName = sessionStorage.getItem('pending_darts_name');
@@ -815,6 +836,7 @@ let currentUser = null;
                         sessionStorage.removeItem('pending_darts_name');
                         sessionStorage.removeItem('pending_darts_pin');
                         await handleProfileClaimOrCreate(user, pendingName, pendingPin);
+                        await ensureTournamentSeeded();
                         startRealtimeSync();
                     } else {
                         document.getElementById('app-loader').classList.add('hidden');
@@ -825,9 +847,31 @@ let currentUser = null;
                 }
             } catch (err) {
                 console.error("Error loading user profile:", err);
-                showToast("Hiba történt az adatbázis elérésekor. Ellenőrizd a Firestore szabályokat (Test mode)!", "error");
+                showToast("Hiba történt az adatbázis elérésekor. Ellenőrizd a Firestore szabályokat!", "error");
                 document.getElementById('app-loader').classList.add('hidden');
                 document.getElementById('auth-view').classList.remove('hidden');
+            }
+        }
+
+        async function ensureTournamentSeeded() {
+            try {
+                const settingsRef = getPublicDoc('settings', 'tournament');
+                const settingsSnap = await getDoc(settingsRef);
+                if (!settingsSnap.exists()) {
+                    await setDoc(settingsRef, {
+                        officialWinner: "",
+                        winnerBettingLocked: false,
+                        showOpenPredictions: false,
+                        adminPin: "180180",
+                        seeded: true
+                    });
+                }
+                const matchesSnap = await getDocs(getPublicCol('matches'));
+                if (matchesSnap.empty) {
+                    await seedInitialMatchesInternal();
+                }
+            } catch (err) {
+                console.error("Seed check error:", err);
             }
         }
 
@@ -836,7 +880,6 @@ let currentUser = null;
             const cleanPin = (userPin || '').trim();
             const usersSnap = await getDocs(getPublicCol('users'));
             
-            // Check if a player with this exact name already exists (case-insensitive)
             let existingUser = null;
             usersSnap.forEach(d => {
                 const data = d.data();
@@ -849,7 +892,6 @@ let currentUser = null;
                 if (existingUser.userPin && existingUser.userPin !== cleanPin) {
                     throw new Error("Ez a játékosnév már foglalt és PIN kóddal védett! Add meg a hozzá tartozó PIN kódot a belépéshez, vagy válassz másik nevet.");
                 }
-                // Reclaim existing profile on this device/browser!
                 localStorage.setItem('darts_vb_profile_uid', existingUser.uid);
                 currentUserProfile = existingUser;
                 currentUser = { ...authUser, uid: existingUser.uid };
@@ -857,7 +899,6 @@ let currentUser = null;
                 return;
             }
 
-            // Create brand new player profile
             const isFirstUser = usersSnap.empty;
             const newProfile = {
                 uid: authUser.uid,
@@ -874,25 +915,12 @@ let currentUser = null;
             currentUser = { ...authUser, uid: authUser.uid };
 
             if (isFirstUser) {
-                const settingsRef = getPublicDoc('settings', 'tournament');
-                const settingsSnap = await getDoc(settingsRef);
-                if (!settingsSnap.exists()) {
-                    await setDoc(settingsRef, {
-                        officialWinner: "",
-                        winnerBettingLocked: false,
-                        showOpenPredictions: false,
-                        adminPin: "180180",
-                        seeded: true
-                    });
-                    await seedInitialMatchesInternal();
-                }
                 showToast("Üdvözlünk! Első belépőként automatikusan Admin jogosultságot kaptál.", "info");
             } else {
                 showToast(`Sikeres belépés, ${newProfile.displayName}!`, "success");
             }
         }
 
-        // Auth Form Handler (Nickname + Optional PIN)
         document.getElementById('quick-join-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             const nameInput = document.getElementById('join-display-name');
@@ -904,6 +932,7 @@ let currentUser = null;
             try {
                 if (auth.currentUser) {
                     await handleProfileClaimOrCreate(auth.currentUser, name, pin);
+                    await ensureTournamentSeeded();
                     startRealtimeSync();
                 } else {
                     sessionStorage.setItem('pending_darts_name', name);
@@ -985,71 +1014,37 @@ let currentUser = null;
             }
         };
 
-        // 3. Real-time Firestore Synchronization (Rule 2: Simple collection queries, sort in JS)
-       if (typeof window.unsubscribers === "undefined") {
-            window.unsubscribers = [];
-        }
-       
-        if (typeof window.escapeHtml !== "function") {
-            window.escapeHtml = function (str) {
-                return String(str ?? "")
-                    .replace(/&/g, "&amp;")
-                    .replace(/</g, "&lt;")
-                    .replace(/>/g, "&gt;")
-                    .replace(/"/g, "&quot;")
-                    .replace(/'/g, "&#39;");
-            };
-        }
-        const escapeHtml = (...args) => window.escapeHtml(...args);
-        window.unsubscribers = window.unsubscribers || [];
-
+        // =========================================================================
+        // 3. REAL-TIME FIRESTORE SYNCHRONIZATION
+        // =========================================================================
         function cleanupListeners() {
-            const list = Array.isArray(window.unsubscribers)
-                ? window.unsubscribers
-                : (typeof unsubscribers !== "undefined" && Array.isArray(unsubscribers) ? unsubscribers : []);
-            list.forEach(unsub => {
-                if (typeof unsub === "function") {
-                    try { unsub(); } catch (e) {}
-                }
-            });
-            window.unsubscribers = [];
-            if (typeof unsubscribers !== "undefined" && Array.isArray(unsubscribers)) {
-                unsubscribers.length = 0;
+            if (Array.isArray(window.unsubscribers)) {
+                window.unsubscribers.forEach(unsub => {
+                    if (typeof unsub === "function") {
+                        try { unsub(); } catch (e) {}
+                    }
+                });
             }
+            window.unsubscribers = [];
         }
 
         function startRealtimeSync() {
             cleanupListeners();
 
-            if (typeof tournamentSettings === "undefined") {
-                window.tournamentSettings = {};
-            }
-
             document.getElementById('app-loader')?.classList.add('hidden');
             document.getElementById('auth-view')?.classList.add('hidden');
             document.getElementById('dashboard-view')?.classList.remove('hidden');
-            if (typeof updateHeaderUser === "function") {
-                updateHeaderUser();
-            }
+            updateHeaderUser();
 
             // Listener 1: Tournament Settings
             const unsubSettings = onSnapshot(getPublicDoc('settings', 'tournament'), (docSnap) => {
                 if (docSnap.exists()) {
-                    const currentSettings = typeof tournamentSettings !== "undefined" ? tournamentSettings : window.tournamentSettings;
-                    const merged = { ...currentSettings, ...docSnap.data() };
-                    window.tournamentSettings = merged;
-                    if (typeof tournamentSettings !== "undefined") {
-                        tournamentSettings = merged;
-                    }
+                    tournamentSettings = { ...tournamentSettings, ...docSnap.data() };
                 }
-                if (typeof renderAll === "function") {
-                    renderAll();
-                }
+                renderAll();
             }, (err) => console.error("Settings snapshot error:", err));
 
-            if (typeof unsubSettings === "function") {
-                window.unsubscribers.push(unsubSettings);
-            }
+            // Listener 2: All Users
             const unsubUsers = onSnapshot(getPublicCol('users'), (snapshot) => {
                 const updatedUsers = {};
                 snapshot.forEach(doc => {
@@ -1084,13 +1079,15 @@ let currentUser = null;
                 renderAll();
             }, (err) => console.error("Predictions snapshot error:", err));
 
-            unsubscribers.push(unsubSettings, unsubUsers, unsubMatches, unsubPredictions);
+            window.unsubscribers.push(unsubSettings, unsubUsers, unsubMatches, unsubPredictions);
         }
 
-        // 4. Scoring Engine (Exact: 3 pts, Winner: 1 pt, Tournament Winner: +20 pts)
+        // =========================================================================
+        // 4. SCORING ENGINE
+        // =========================================================================
         function calculateMatchPoints(pred, match) {
             if (!pred || !match || match.status !== 'CLOSED' || match.score1 === null || match.score2 === null) {
-                return null; // Not scored yet
+                return null;
             }
             const p1 = Number(pred.score1);
             const p2 = Number(pred.score2);
@@ -1099,12 +1096,10 @@ let currentUser = null;
 
             if (isNaN(p1) || isNaN(p2)) return 0;
 
-            // Exact score match -> 3 points
             if (p1 === m1 && p2 === m2) {
                 return 3;
             }
 
-            // Winner match -> 1 point
             const predWinner = p1 > p2 ? 1 : (p2 > p1 ? 2 : 0);
             const actualWinner = m1 > m2 ? 1 : (m2 > m1 ? 2 : 0);
 
@@ -1153,7 +1148,6 @@ let currentUser = null;
                 };
             });
 
-            // Sort by: Total Points DESC, Exact Hits DESC, Winner Hits DESC, Name ASC
             standings.sort((a, b) => {
                 if (b.totalPoints !== a.totalPoints) return b.totalPoints - a.totalPoints;
                 if (b.exactCount !== a.exactCount) return b.exactCount - a.exactCount;
@@ -1161,7 +1155,6 @@ let currentUser = null;
                 return a.displayName.localeCompare(b.displayName, 'hu');
             });
 
-            // Assign ranks (handling ties properly)
             let currentRank = 1;
             standings.forEach((row, index) => {
                 if (index > 0) {
@@ -1176,7 +1169,9 @@ let currentUser = null;
             return standings;
         }
 
-        // 5. Rendering Functions
+        // =========================================================================
+        // 5. RENDERING & LOCKED PREDICTION LOGIC
+        // =========================================================================
         function renderAll() {
             if (!currentUserProfile) return;
             const standings = computeStandings();
@@ -1199,17 +1194,18 @@ let currentUser = null;
         }
 
         function renderTournamentWinnerCard() {
-            const isLocked = !!tournamentSettings.winnerBettingLocked || !!(tournamentSettings.officialWinner);
+            const myPick = (currentUserProfile?.tournamentWinnerPick || '').trim();
+            const alreadyPicked = myPick.length > 0;
+            const isLocked = !!tournamentSettings.winnerBettingLocked || !!(tournamentSettings.officialWinner) || alreadyPicked;
+
             const statusBadge = document.getElementById('winner-bet-status-badge');
             const selectEl = document.getElementById('winner-select');
             const customInput = document.getElementById('winner-custom-input');
             const saveBtn = document.getElementById('save-winner-btn');
             const currentPickLabel = document.getElementById('current-winner-pick-label');
 
-            const myPick = currentUserProfile?.tournamentWinnerPick || '';
             currentPickLabel.textContent = myPick || 'Nincs még';
 
-            // Sync dropdown if not actively focused
             if (document.activeElement !== selectEl && document.activeElement !== customInput) {
                 if (myPick) {
                     const optionExists = Array.from(selectEl.options).some(opt => opt.value === myPick);
@@ -1226,10 +1222,13 @@ let currentUser = null;
 
             if (isLocked) {
                 statusBadge.className = "px-2.5 py-0.5 text-xs font-semibold rounded-md bg-red-500/20 text-red-400 border border-red-500/30";
-                statusBadge.innerHTML = `<i class="fa-solid fa-lock mr-1"></i>Tippelés Lezárva`;
+                statusBadge.innerHTML = alreadyPicked
+                    ? `<i class="fa-solid fa-lock mr-1"></i>Tipp Rögzítve (Nem módosítható)`
+                    : `<i class="fa-solid fa-lock mr-1"></i>Tippelés Lezárva`;
                 selectEl.disabled = true;
                 customInput.disabled = true;
                 saveBtn.disabled = true;
+                saveBtn.textContent = alreadyPicked ? 'Rögzítve' : 'Lezárva';
                 saveBtn.classList.add('opacity-50', 'cursor-not-allowed');
             } else {
                 statusBadge.className = "px-2.5 py-0.5 text-xs font-semibold rounded-md bg-emerald-500/20 text-emerald-400 border border-emerald-500/30";
@@ -1237,6 +1236,7 @@ let currentUser = null;
                 selectEl.disabled = false;
                 customInput.disabled = false;
                 saveBtn.disabled = false;
+                saveBtn.textContent = 'Tipp mentése';
                 saveBtn.classList.remove('opacity-50', 'cursor-not-allowed');
             }
 
@@ -1261,6 +1261,11 @@ let currentUser = null;
         };
 
         window.saveTournamentWinnerPick = async function() {
+            const existingPick = (currentUserProfile?.tournamentWinnerPick || '').trim();
+            if (existingPick) {
+                showToast("A végső győztes tipped már leadtad, utólag nem módosítható!", "error");
+                return;
+            }
             if (!currentUser || tournamentSettings.winnerBettingLocked || tournamentSettings.officialWinner) {
                 showToast("A végső győztes tippelése már lezárult!", "error");
                 return;
@@ -1279,7 +1284,11 @@ let currentUser = null;
                 await updateDoc(getPublicDoc('users', currentUser.uid), {
                     tournamentWinnerPick: finalPick
                 });
-                showToast(`VB győztes tipped mentve: ${finalPick}`, "success");
+                if (currentUserProfile) {
+                    currentUserProfile.tournamentWinnerPick = finalPick;
+                }
+                renderTournamentWinnerCard();
+                showToast(`VB győztes tipped véglegesítve: ${finalPick}`, "success");
             } catch (err) {
                 console.error("Save winner pick error:", err);
                 showToast("Hiba történt a mentés során.", "error");
@@ -1292,7 +1301,6 @@ let currentUser = null;
             const filter = document.getElementById('round-filter').value;
 
             let matchesList = Object.values(allMatches);
-            // Sort by startTime ascending
             matchesList.sort((a, b) => new Date(a.startTime || 0) - new Date(b.startTime || 0));
 
             if (filter === 'OPEN') {
@@ -1306,7 +1314,7 @@ let currentUser = null;
                     <div class="col-span-full bg-ally-900/60 border border-slate-800 rounded-2xl p-10 text-center">
                         <i class="fa-solid fa-bullseye text-4xl text-slate-600 mb-3"></i>
                         <h4 class="text-lg font-display uppercase text-slate-300">Nincs megjeleníthető mérkőzés</h4>
-                        <p class="text-xs text-slate-500 mt-1">Az admin hamarosan kiírja a következő forduló meccseit.</p>
+                        <p class="text-xs text-slate-500 mt-1">Az admin hamarosan kiírja a következő forduló meccseit (vagy az Admin fülön betölthető az 1. forduló).</p>
                     </div>
                 `;
                 return;
@@ -1317,11 +1325,11 @@ let currentUser = null;
                 const setsToWin = Number(match.setsToWin) || 3;
                 const bestOf = setsToWin * 2 - 1;
                 const pred = allPredictions[`${currentUser.uid}_${match.id}`];
+                const hasTip = !!pred;
                 
                 const p1Val = pred && pred.score1 !== undefined ? pred.score1 : '';
                 const p2Val = pred && pred.score2 !== undefined ? pred.score2 : '';
 
-                // Points badge for closed matches
                 let statusHeaderHtml = '';
                 let cardBorderClass = 'border-slate-800 hover:border-slate-700';
 
@@ -1337,31 +1345,30 @@ let currentUser = null;
                         statusHeaderHtml = `<span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-slate-800 text-slate-400 border border-slate-700">0 pont</span>`;
                     }
                 } else {
-                    statusHeaderHtml = pred 
-                        ? `<span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"><i class="fa-solid fa-check-double mr-1"></i>Tipp rögzítve</span>`
+                    statusHeaderHtml = hasTip 
+                        ? `<span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"><i class="fa-solid fa-lock mr-1"></i>Tipp rögzítve (végleges)</span>`
                         : `<span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">Tippelésre vár</span>`;
                 }
 
-                // Action area (Open vs Closed)
                 let bottomControlsHtml = '';
                 if (!isClosed) {
                     bottomControlsHtml = `
                         <div class="mt-4 pt-3.5 border-t border-slate-800/80 flex items-center justify-between gap-3">
                             <div class="flex items-center gap-2">
                                 <span class="text-xs text-slate-400 font-medium">Tipped:</span>
-                                <input type="number" id="pred-p1-${match.id}" min="0" max="${setsToWin}" value="${p1Val}" placeholder="-"
-                                    class="w-12 h-10 bg-ally-950 border border-slate-700 focus:border-emerald-500 rounded-xl text-center font-display text-lg font-bold text-white outline-none">
+                                <input type="number" id="pred-p1-${match.id}" min="0" max="${setsToWin}" value="${p1Val}" placeholder="-" ${hasTip ? 'disabled' : ''}
+                                    class="w-12 h-10 bg-ally-950 border border-slate-700 focus:border-emerald-500 rounded-xl text-center font-display text-lg font-bold text-white outline-none ${hasTip ? 'opacity-60 cursor-not-allowed' : ''}">
                                 <span class="text-slate-500 font-bold">:</span>
-                                <input type="number" id="pred-p2-${match.id}" min="0" max="${setsToWin}" value="${p2Val}" placeholder="-"
-                                    class="w-12 h-10 bg-ally-950 border border-slate-700 focus:border-emerald-500 rounded-xl text-center font-display text-lg font-bold text-white outline-none">
+                                <input type="number" id="pred-p2-${match.id}" min="0" max="${setsToWin}" value="${p2Val}" placeholder="-" ${hasTip ? 'disabled' : ''}
+                                    class="w-12 h-10 bg-ally-950 border border-slate-700 focus:border-emerald-500 rounded-xl text-center font-display text-lg font-bold text-white outline-none ${hasTip ? 'opacity-60 cursor-not-allowed' : ''}">
                             </div>
                             <div class="flex items-center gap-2">
                                 <button onclick="openMatchCommunityTips('${match.id}')" title="Közösség tippjei" class="p-2.5 bg-ally-950 hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-white rounded-xl transition text-xs">
                                     <i class="fa-solid fa-users"></i>
                                 </button>
-                                <button onclick="saveMatchPrediction('${match.id}', ${setsToWin})" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow transition flex items-center gap-1.5">
-                                    <i class="fa-solid fa-floppy-disk"></i>
-                                    <span>Mentés</span>
+                                <button onclick="saveMatchPrediction('${match.id}', ${setsToWin})" ${hasTip ? 'disabled' : ''} class="${hasTip ? 'bg-slate-800 text-slate-400 border border-slate-700 cursor-not-allowed opacity-75' : 'bg-emerald-600 hover:bg-emerald-500 text-white shadow'} font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition flex items-center gap-1.5">
+                                    <i class="fa-solid ${hasTip ? 'fa-lock' : 'fa-floppy-disk'}"></i>
+                                    <span>${hasTip ? 'Rögzítve' : 'Mentés'}</span>
                                 </button>
                             </div>
                         </div>
@@ -1439,6 +1446,12 @@ let currentUser = null;
                 return;
             }
 
+            const predId = `${currentUser.uid}_${matchId}`;
+            if (allPredictions && allPredictions[predId]) {
+                showToast("Erre a mérkőzésre már leadtad a tipped, utólag nem módosítható!", "error");
+                return;
+            }
+
             const s1Str = document.getElementById(`pred-p1-${matchId}`).value;
             const s2Str = document.getElementById(`pred-p2-${matchId}`).value;
 
@@ -1450,7 +1463,6 @@ let currentUser = null;
             const s1 = parseInt(s1Str, 10);
             const s2 = parseInt(s2Str, 10);
 
-            // Validate darts set rules: one player must reach setsToWin, and the other must have strictly fewer sets
             const validWin = (s1 === setsToWin && s2 >= 0 && s2 < setsToWin) || (s2 === setsToWin && s1 >= 0 && s1 < setsToWin);
             if (!validWin) {
                 showToast(`Érvénytelen szett eredmény! Ennél a meccsnél az egyik játékosnak pontosan ${setsToWin} szettet kell nyernie (pl. ${setsToWin}-1 vagy 2-${setsToWin}).`, "error");
@@ -1458,15 +1470,21 @@ let currentUser = null;
             }
 
             try {
-                const predId = `${currentUser.uid}_${matchId}`;
-                await setDoc(getPublicDoc('predictions', predId), {
+                const predRef = getPublicDoc('predictions', predId);
+                const existingSnap = await getDoc(predRef);
+                if (existingSnap.exists()) {
+                    showToast("Erre a mérkőzésre már leadtad a tipped, utólag nem módosítható!", "error");
+                    return;
+                }
+
+                await setDoc(predRef, {
                     uid: currentUser.uid,
                     matchId: matchId,
                     score1: s1,
                     score2: s2,
                     updatedAt: new Date().toISOString()
                 });
-                showToast(`Tipp mentve: ${match.player1} ${s1} - ${s2} ${match.player2}`, "success");
+                showToast(`Tipp véglegesítve: ${match.player1} ${s1} - ${s2} ${match.player2}`, "success");
             } catch (err) {
                 console.error("Save prediction error:", err);
                 showToast("Hiba történt a tipp mentésekor.", "error");
@@ -1525,7 +1543,9 @@ let currentUser = null;
             );
         };
 
-        // 6. Render Leaderboard
+        // =========================================================================
+        // 6. LEADERBOARD
+        // =========================================================================
         function renderLeaderboard(standings) {
             const tbody = document.getElementById('leaderboard-tbody');
             if (standings.length === 0) {
@@ -1547,7 +1567,6 @@ let currentUser = null;
                     rankBadge = `<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-amber-700/30 border border-amber-600 text-amber-500 font-display font-bold">3</span>`;
                 }
 
-                // Show winner pick only if locked, closed, or it's the current user
                 const canSeeWinnerPick = isMe || tournamentSettings.winnerBettingLocked || !!tournamentSettings.officialWinner || tournamentSettings.showOpenPredictions || currentUserProfile?.isAdmin;
                 let winnerPickHtml = `<span class="text-slate-500 italic text-xs">Nincs tipp</span>`;
                 if (row.tournamentWinnerPick) {
@@ -1585,7 +1604,6 @@ let currentUser = null;
             }).join('');
         }
 
-        // Open detailed breakdown of a user's predictions
         window.openUserHistoryModal = function(targetUid) {
             const targetUser = allUsers[targetUid];
             if (!targetUser) return;
@@ -1636,7 +1654,9 @@ let currentUser = null;
             );
         };
 
-        // 7. Admin Panel Logic
+        // =========================================================================
+        // 7. ADMIN PANEL & 1ST ROUND MATCH SEEDER
+        // =========================================================================
         function renderAdminPanel() {
             const isAdmin = !!currentUserProfile?.isAdmin;
             const gateBox = document.getElementById('admin-gate-box');
@@ -1651,7 +1671,6 @@ let currentUser = null;
             gateBox.classList.add('hidden');
             controlsBox.classList.remove('hidden');
 
-            // Update Settings UI
             const lockBtn = document.getElementById('admin-toggle-winner-lock-btn');
             if (tournamentSettings.winnerBettingLocked) {
                 lockBtn.textContent = 'Lezárva (Feloldás)';
@@ -1676,12 +1695,11 @@ let currentUser = null;
             }
             document.getElementById('display-admin-pin').textContent = tournamentSettings.adminPin || '180180';
 
-            // Render Admin Matches List
             const adminMatchesContainer = document.getElementById('admin-matches-list');
             const matchesList = Object.values(allMatches).sort((a, b) => new Date(a.startTime || 0) - new Date(b.startTime || 0));
 
             if (matchesList.length === 0) {
-                adminMatchesContainer.innerHTML = `<p class="text-sm text-slate-400 text-center py-4">Nincs még mérkőzés. Adj hozzá újat fent, vagy tölts be minta meccseket!</p>`;
+                adminMatchesContainer.innerHTML = `<p class="text-sm text-slate-400 text-center py-4">Nincs még mérkőzés. Adj hozzá újat fent, vagy kattints a "1. forduló meccseinek betöltése" gombra!</p>`;
             } else {
                 adminMatchesContainer.innerHTML = matchesList.map(m => {
                     const isClosed = m.status === 'CLOSED';
@@ -1728,7 +1746,6 @@ let currentUser = null;
                 }).join('');
             }
 
-            // Render Admin Users List
             const adminUsersContainer = document.getElementById('admin-users-list');
             const usersList = Object.values(allUsers).sort((a, b) => (a.displayName || '').localeCompare(b.displayName || '', 'hu'));
             adminUsersContainer.innerHTML = usersList.map(u => {
@@ -1919,35 +1936,136 @@ let currentUser = null;
             }
         };
 
-        // Seed Sample PDC Darts Matches
+        // Seed All 64 1st Round Matches
         async function seedInitialMatchesInternal() {
-            const now = new Date();
-            const addHours = (h) => new Date(now.getTime() + h * 3600000).toISOString().slice(0, 16);
+            const firstRoundMatches = [
+                // Dec. 11. (Esti szakasz)
+                { player1: 'Joe Cullen', player2: 'Tommy Morris', startTime: '2026-12-11T20:00' },
+                { player1: 'Max Hopp', player2: 'Greg Ritchie', startTime: '2026-12-11T21:00' },
+                { player1: 'Luke Littler', player2: 'Christian Kist', startTime: '2026-12-11T22:00' },
+                { player1: 'Jeffrey de Graaf', player2: 'David Fidler', startTime: '2026-12-11T23:00' },
 
-            const samples = [
-                { round: '1. forduló', setsToWin: 3, player1: 'Thibault Tricole', player2: 'Joe Comito', startTime: addHours(-4), status: 'CLOSED', score1: 3, score2: 1 },
-                { round: '2. forduló', setsToWin: 3, player1: 'Luke Humphries', player2: 'Thibault Tricole', startTime: addHours(3), status: 'OPEN', score1: null, score2: null },
-                { round: '2. forduló', setsToWin: 3, player1: 'Luke Littler', player2: 'Ryan Meikle', startTime: addHours(5), status: 'OPEN', score1: null, score2: null },
-                { round: '2. forduló', setsToWin: 3, player1: 'Michael van Gerwen', player2: 'James Hurrell', startTime: addHours(24), status: 'OPEN', score1: null, score2: null },
-                { round: '2. forduló', setsToWin: 3, player1: 'Gerwyn Price', player2: 'Keane Barry', startTime: addHours(26), status: 'OPEN', score1: null, score2: null },
-                { round: '2. forduló', setsToWin: 3, player1: 'Gary Anderson', player2: 'Jeffrey de Graaf', startTime: addHours(28), status: 'OPEN', score1: null, score2: null }
+                // Dec. 12. (Délutáni szakasz)
+                { player1: 'Scott Williams', player2: 'Jeffrey de Zwaan', startTime: '2026-12-12T13:30' },
+                { player1: 'Cameron Menzies', player2: 'Jack Drayton', startTime: '2026-12-12T14:30' },
+                { player1: 'Callan Rydz', player2: 'Kaya Baysal', startTime: '2026-12-12T15:30' },
+                { player1: 'Wessel Nijman', player2: 'Jamai van den Herik', startTime: '2026-12-12T16:30' },
+
+                // Dec. 12. (Esti szakasz)
+                { player1: 'Maik Kuivenhoven', player2: 'Adam Sevada', startTime: '2026-12-12T20:00' },
+                { player1: 'Niels Zonneveld', player2: 'Gary Mawson', startTime: '2026-12-12T21:00' },
+                { player1: 'James Wade', player2: 'Beau Greaves', startTime: '2026-12-12T22:00' },
+                { player1: 'Gabriel Clemens', player2: 'Mal Cuming', startTime: '2026-12-12T23:00' },
+
+                // Dec. 13. (Délutáni szakasz)
+                { player1: 'Ian White', player2: 'Kam Weng Cheng', startTime: '2026-12-13T13:30' },
+                { player1: 'Connor Scutt', player2: 'Carl Wilson', startTime: '2026-12-13T14:30' },
+                { player1: 'Andrew Gilding', player2: 'Lok Yin Lee', startTime: '2026-12-13T15:30' },
+                { player1: 'Chris Dobey', player2: 'Cor Dekker', startTime: '2026-12-13T16:30' },
+
+                // Dec. 13. (Esti szakasz)
+                { player1: 'Madars Razma', player2: 'Paolo Nebrida', startTime: '2026-12-13T20:00' },
+                { player1: 'Lukas Wenig', player2: 'Vicky Pruim', startTime: '2026-12-13T21:00' },
+                { player1: 'Gian van Veen', player2: 'Fred Krueger', startTime: '2026-12-13T22:00' },
+                { player1: 'Gary Anderson', player2: 'Jurjen van der Velde', startTime: '2026-12-13T23:00' },
+
+                // Dec. 14. (Esti szakasz)
+                { player1: 'Kim Huybrechts', player2: 'Haruki Muramatsu', startTime: '2026-12-14T20:00' },
+                { player1: 'Rob Cross', player2: 'Derek Coulson', startTime: '2026-12-14T21:00' },
+                { player1: 'Ross Smith', player2: 'Rusty-Jake Rodriguez', startTime: '2026-12-14T22:00' },
+                { player1: 'Michael Smith', player2: 'Brody Klinge', startTime: '2026-12-14T23:00' },
+
+                // Dec. 15. (Délutáni szakasz)
+                { player1: 'Justin Hood', player2: 'Daniel Larsson', startTime: '2026-12-15T13:30' },
+                { player1: 'Daryl Gurney', player2: 'András Borbély', startTime: '2026-12-15T14:30' },
+                { player1: 'Alan Soutar', player2: 'Alexander Merkx', startTime: '2026-12-15T15:30' },
+                { player1: 'Ryan Searle', player2: 'Tom Sykes', startTime: '2026-12-15T16:30' },
+
+                // Dec. 15. (Esti szakasz)
+                { player1: 'Cristo Reyes', player2: 'Archie Self', startTime: '2026-12-15T20:00' },
+                { player1: 'James Hurrell', player2: 'Charlie Manby', startTime: '2026-12-15T21:00' },
+                { player1: 'Jonny Clayton', player2: 'Joe Hunt', startTime: '2026-12-15T22:00' },
+                { player1: 'Damon Heta', player2: 'Anton Östlund', startTime: '2026-12-15T23:00' },
+
+                // Dec. 16. (Délutáni szakasz)
+                { player1: 'Sebastian Białecki', player2: 'Christian Perez', startTime: '2026-12-16T13:30' },
+                { player1: 'Rob Owen', player2: 'David Cameron', startTime: '2026-12-16T14:30' },
+                { player1: 'Kevin Doets', player2: 'Dawid Herberg', startTime: '2026-12-16T15:30' },
+                { player1: 'Josh Rock', player2: 'Adam Gawlas', startTime: '2026-12-16T16:30' },
+
+                // Dec. 16. (Esti szakasz)
+                { player1: 'Karel Sedláček', player2: 'David Munyua', startTime: '2026-12-16T20:00' },
+                { player1: 'Raymond van Barneveld', player2: 'Gemma Hayter', startTime: '2026-12-16T21:00' },
+                { player1: 'Luke Humphries', player2: 'Owen Bates', startTime: '2026-12-16T22:00' },
+                { player1: 'Niko Springer', player2: 'Tom Bissell', startTime: '2026-12-16T23:00' },
+
+                // Dec. 17. (Délutáni szakasz)
+                { player1: 'Mensur Suljović', player2: 'Stef Kosters', startTime: '2026-12-17T13:30' },
+                { player1: 'Ritchie Edhouse', player2: 'Darius Labanauskas', startTime: '2026-12-17T14:30' },
+                { player1: 'Dirk van Duijvenbode', player2: 'Rudie van Staden', startTime: '2026-12-17T15:30' },
+                { player1: 'Stephen Bunting', player2: 'Motomu Sakai', startTime: '2026-12-17T16:30' },
+
+                // Dec. 17. (Esti szakasz)
+                { player1: 'Bradley Brooks', player2: 'Paul Krohne', startTime: '2026-12-17T20:00' },
+                { player1: 'Jermaine Wattimena', player2: 'Jesús Salate', startTime: '2026-12-17T21:00' },
+                { player1: 'Gerwyn Price', player2: 'Raymond Smith', startTime: '2026-12-17T22:00' },
+                { player1: 'Ricky Evans', player2: 'Darryl Pilgrim', startTime: '2026-12-17T23:00' },
+
+                // Dec. 18. (Délutáni szakasz)
+                { player1: 'Brendan Dolan', player2: 'Ryuta Arihara', startTime: '2026-12-18T13:30' },
+                { player1: 'Ryan Joyce', player2: 'Leon Weber', startTime: '2026-12-18T14:30' },
+                { player1: 'Peter Wright', player2: 'Henry Coates', startTime: '2026-12-18T15:30' },
+                { player1: 'Martin Schindler', player2: 'Mario Vandenbogaerde', startTime: '2026-12-18T16:30' },
+
+                // Dec. 18. (Esti szakasz)
+                { player1: 'Mickey Mansell', player2: 'Cam Crabtree', startTime: '2026-12-18T20:00' },
+                { player1: 'Keane Barry', player2: 'Fallon Sherrock', startTime: '2026-12-18T21:00' },
+                { player1: 'Michael van Gerwen', player2: 'José Marques', startTime: '2026-12-18T22:00' },
+                { player1: "William O'Connor", player2: 'Lihao Wen', startTime: '2026-12-18T23:00' },
+
+                // Dec. 19. (Délutáni szakasz)
+                { player1: 'Richard Veenstra', player2: 'Man Lok Leung', startTime: '2026-12-19T13:30' },
+                { player1: 'Dave Chisnall', player2: 'Lisa Ashton', startTime: '2026-12-19T14:30' },
+                { player1: 'Krzysztof Ratajski', player2: 'Jim Long', startTime: '2026-12-19T15:30' },
+                { player1: 'Danny Noppert', player2: 'Brayden Hall', startTime: '2026-12-19T16:30' },
+
+                // Dec. 19. (Esti szakasz)
+                { player1: 'Mike De Decker', player2: 'Nitin Kumar', startTime: '2026-12-19T20:00' },
+                { player1: 'Ricardo Pietreczko', player2: 'Daniel Klose', startTime: '2026-12-19T21:00' },
+                { player1: 'Nathan Aspinall', player2: 'Jimmy van Schie', startTime: '2026-12-19T22:00' },
+                { player1: 'Luke Woodhouse', player2: 'Ben Robb', startTime: '2026-12-19T23:00' }
             ];
 
-            for (const m of samples) {
-                await addDoc(getPublicCol('matches'), { ...m, createdAt: new Date().toISOString() });
+            for (const m of firstRoundMatches) {
+                const docId = `r1_${m.player1}_${m.player2}`.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+                await setDoc(getPublicDoc('matches', docId), {
+                    round: '1. forduló',
+                    setsToWin: 3,
+                    player1: m.player1,
+                    player2: m.player2,
+                    startTime: m.startTime,
+                    status: 'OPEN',
+                    score1: null,
+                    score2: null,
+                    createdAt: new Date().toISOString()
+                }, { merge: true });
             }
         }
 
         window.seedSampleMatches = async function() {
             try {
+                showToast("1. forduló meccseinek betöltése folyamatban...", "info");
                 await seedInitialMatchesInternal();
-                showToast("Minta PDC Darts VB mérkőzések betöltve!", "success");
+                showToast("Az 1. forduló mind a 64 mérkőzése betöltve!", "success");
             } catch (err) {
-                showToast("Hiba a minta meccsek betöltésekor.", "error");
+                console.error("Seed matches error:", err);
+                showToast("Hiba a meccsek betöltésekor.", "error");
             }
         };
 
-        // 8. Tab Navigation
+        // =========================================================================
+        // 8. TAB NAVIGATION
+        // =========================================================================
         window.switchTab = function(tabName) {
             activeTab = tabName;
             ['predictions', 'leaderboard', 'admin'].forEach(t => {
@@ -1970,7 +2088,6 @@ let currentUser = null;
             }
         };
 
-        // Set default datetime input in Admin panel to tonight 20:00
         const defaultDate = new Date();
         defaultDate.setHours(20, 0, 0, 0);
         const tzOffset = defaultDate.getTimezoneOffset() * 60000;
@@ -1978,7 +2095,6 @@ let currentUser = null;
         const matchTimeInput = document.getElementById('new-match-time');
         if (matchTimeInput) matchTimeInput.value = localISOTime;
 
-        // Start Auth
         initAuth();
     </script>
 </body>
